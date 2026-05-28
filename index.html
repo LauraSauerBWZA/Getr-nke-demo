@@ -1,0 +1,3951 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bergwacht Getränkekasse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+/* ================================================================
+   Bergwacht Getränkekasse · Design Tokens v3
+   Technisch-kantig: Archivo + reines Weiß auf Dunkel + Amber-Akzent.
+   Kein Beige, kein Sandton.
+   ================================================================ */
+
+:root {
+  /* ── Text · pure neutral, kein Beige ──────────────────────── */
+  --bwza-ink:        oklch(99% 0 0);          /* pure white */
+  --bwza-ink-dim:    oklch(80% 0.004 250);    /* cool light gray */
+  --bwza-ink-mute:   oklch(60% 0.006 250);    /* cool mid gray */
+  --bwza-ink-faint:  oklch(42% 0.008 250);    /* cool dim gray */
+
+  /* ── Akzent · Amber/Bernstein ─────────────────────────────── */
+  --bwza-amber:      oklch(80% 0.17 70);      /* whisky lamp glow */
+  --bwza-amber-deep: oklch(66% 0.17 55);      /* primary cta */
+  --bwza-amber-glow: oklch(87% 0.14 75);      /* highlight, focus */
+
+  /* ── Status-Farben ───────────────────────────────────────── */
+  --bwza-rescue:     oklch(62% 0.21 25);      /* danger / negative */
+  --bwza-rescue-soft:oklch(74% 0.16 25);      /* danger text */
+  --bwza-success:    oklch(72% 0.17 145);     /* positive, topups */
+  --bwza-info:       oklch(72% 0.12 240);     /* informational */
+
+  /* ── Glass / Surfaces · kühl-dunkel ──────────────────────── */
+  --bwza-glass:        rgba(15, 17, 20, 0.62);
+  --bwza-glass-raise:  rgba(28, 32, 38, 0.62);
+  --bwza-glass-amber:  rgba(82, 50, 22, 0.55);
+  --bwza-glass-rescue: rgba(70, 22, 22, 0.55);
+  --bwza-glass-line:   rgba(255, 255, 255, 0.10);
+  --bwza-glass-line-up:rgba(255, 255, 255, 0.16);
+  --bwza-glass-shine:  rgba(255, 255, 255, 0.08);
+
+  /* ── Background ──────────────────────────────────────────── */
+  --bwza-bg:         #0a0c0e;
+  --bwza-bg-warm:    oklch(15% 0.02 60);
+
+  /* ── Radii ───────────────────────────────────────────────── */
+  --bwza-radius-sm:   10px;
+  --bwza-radius-md:   14px;
+  --bwza-radius-lg:   20px;
+  --bwza-radius-xl:   26px;
+  --bwza-radius-pill: 9999px;
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --bwza-shadow-card:   0 14px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  --bwza-shadow-nav:    0 18px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07);
+  --bwza-shadow-amber:  0 8px 24px rgba(217,138,74,0.4), inset 0 1px 0 rgba(255,255,255,0.45);
+  --bwza-shadow-rescue: 0 8px 24px rgba(220,80,60,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  --bwza-glow-amber:    0 0 30px rgba(217,138,74,0.25);
+
+  /* ── Backdrop blur ───────────────────────────────────────── */
+  --bwza-blur-glass:  blur(20px) saturate(140%);
+  --bwza-blur-nav:    blur(24px) saturate(160%);
+  --bwza-blur-sheet:  blur(30px) saturate(160%);
+
+  /* ── Typography — technisch, kantig ──────────────────────── */
+  --bwza-font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+  --bwza-font-ui:      'Inter', system-ui, -apple-system, sans-serif;
+  --bwza-font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* type scale (mobile 390 baseline) */
+  --bwza-text-xxs:  10px;
+  --bwza-text-xs:   11px;
+  --bwza-text-sm:   12px;
+  --bwza-text-md:   13px;
+  --bwza-text-lg:   15px;
+  --bwza-text-xl:   17px;
+  --bwza-text-h3:   20px;
+  --bwza-text-h2:   26px;
+  --bwza-text-h1:   32px;
+  --bwza-text-num:  60px; /* hero balance number */
+
+  /* tracking */
+  --bwza-tracking-eyebrow: 1.4px;
+  --bwza-tracking-display: -0.02em;
+  --bwza-tracking-num: -0.04em;
+
+  /* ── Spacing ─────────────────────────────────────────────── */
+  --bwza-space-1: 4px;
+  --bwza-space-2: 8px;
+  --bwza-space-3: 12px;
+  --bwza-space-4: 16px;
+  --bwza-space-5: 20px;
+  --bwza-space-6: 24px;
+  --bwza-space-7: 32px;
+  --bwza-space-8: 48px;
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --bwza-ease:      cubic-bezier(.2,.7,.2,1);
+  --bwza-dur-fast:  120ms;
+  --bwza-dur:       180ms;
+  --bwza-dur-slow:  280ms;
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  --bwza-tap:       44px;
+  --bwza-screen-w:  390px;
+  --bwza-screen-h:  844px;
+  --bwza-page-x:    16px;
+  --bwza-nav-h:     80px;
+}
+
+/* Negative / positive utility */
+.bwza-neg { color: var(--bwza-rescue-soft) !important; }
+.bwza-pos { color: var(--bwza-success) !important; }
+
+/* Technical eyebrow / kicker label */
+.bwza-eyebrow {
+  font-family: var(--bwza-font-display);
+  font-size: var(--bwza-text-xxs);
+  letter-spacing: var(--bwza-tracking-eyebrow);
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--bwza-ink-mute);
+}
+
+/* Tabular numbers everywhere for amounts */
+.bwza-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+html, body {
+  margin: 0; padding: 0;
+  background: #0a0c0e;
+  color: var(--bwza-ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+.stage {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 16px;
+  background:
+    radial-gradient(60% 50% at 50% 0%, oklch(16% 0.02 240 / 0.55), transparent 70%),
+    radial-gradient(80% 60% at 50% 100%, oklch(12% 0.02 240 / 0.7), transparent 70%),
+    url('assets/bar-bg.png') center / cover no-repeat,
+    #0a0c0e;
+  background-attachment: fixed;
+}
+.stage::before {
+  content: ''; position: fixed; inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 110%, transparent 30%, rgba(0,0,0,0.6) 80%),
+    linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0) 40%);
+  pointer-events: none; z-index: 0;
+}
+.frame-wrap { position: relative; z-index: 1; }
+.screen-scroll::-webkit-scrollbar { width: 0; }
+button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+input { font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="frame-wrap" id="root"></div>
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-presets="env,react">
+
+// iOS.jsx — Simplified iOS 26 (Liquid Glass) device frame
+// Based on the iOS 26 UI Kit + Figma status bar spec. No assets, no deps.
+// Exports: IOSDevice, IOSStatusBar, IOSNavBar, IOSGlassPill, IOSList, IOSListRow, IOSKeyboard
+
+// ─────────────────────────────────────────────────────────────
+// Status bar
+// ─────────────────────────────────────────────────────────────
+function IOSStatusBar({ dark = false, time = '9:41' }) {
+  const c = dark ? '#fff' : '#000';
+  return (
+    <div style={{
+      display: 'flex', gap: 154, alignItems: 'center', justifyContent: 'center',
+      padding: '21px 24px 19px', boxSizing: 'border-box',
+      position: 'relative', zIndex: 20, width: '100%',
+    }}>
+      <div style={{ flex: 1, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: 1.5 }}>
+        <span style={{
+          fontFamily: '-apple-system, "SF Pro", system-ui', fontWeight: 590,
+          fontSize: 17, lineHeight: '22px', color: c,
+        }}>{time}</span>
+      </div>
+      <div style={{ flex: 1, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, paddingTop: 1, paddingRight: 1 }}>
+        <svg width="19" height="12" viewBox="0 0 19 12">
+          <rect x="0" y="7.5" width="3.2" height="4.5" rx="0.7" fill={c}/>
+          <rect x="4.8" y="5" width="3.2" height="7" rx="0.7" fill={c}/>
+          <rect x="9.6" y="2.5" width="3.2" height="9.5" rx="0.7" fill={c}/>
+          <rect x="14.4" y="0" width="3.2" height="12" rx="0.7" fill={c}/>
+        </svg>
+        <svg width="17" height="12" viewBox="0 0 17 12">
+          <path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill={c}/>
+          <path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z" fill={c}/>
+          <circle cx="8.5" cy="10.5" r="1.5" fill={c}/>
+        </svg>
+        <svg width="27" height="13" viewBox="0 0 27 13">
+          <rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke={c} strokeOpacity="0.35" fill="none"/>
+          <rect x="2" y="2" width="20" height="9" rx="2" fill={c}/>
+          <path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill={c} fillOpacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Liquid glass pill — blur + tint + shine
+// ─────────────────────────────────────────────────────────────
+function IOSGlassPill({ children, dark = false, style = {} }) {
+  return (
+    <div style={{
+      height: 44, minWidth: 44, borderRadius: 9999,
+      position: 'relative', overflow: 'hidden',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      boxShadow: dark
+        ? '0 2px 6px rgba(0,0,0,0.35), 0 6px 16px rgba(0,0,0,0.2)'
+        : '0 1px 3px rgba(0,0,0,0.07), 0 3px 10px rgba(0,0,0,0.06)',
+      ...style,
+    }}>
+      {/* blur + tint */}
+      <div style={{
+        position: 'absolute', inset: 0, borderRadius: 9999,
+        backdropFilter: 'blur(12px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+        background: dark ? 'rgba(120,120,128,0.28)' : 'rgba(255,255,255,0.5)',
+      }} />
+      {/* shine */}
+      <div style={{
+        position: 'absolute', inset: 0, borderRadius: 9999,
+        boxShadow: dark
+          ? 'inset 1.5px 1.5px 1px rgba(255,255,255,0.15), inset -1px -1px 1px rgba(255,255,255,0.08)'
+          : 'inset 1.5px 1.5px 1px rgba(255,255,255,0.7), inset -1px -1px 1px rgba(255,255,255,0.4)',
+        border: dark ? '0.5px solid rgba(255,255,255,0.15)' : '0.5px solid rgba(0,0,0,0.06)',
+      }} />
+      <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', padding: '0 4px' }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Navigation bar — glass pills + large title
+// ─────────────────────────────────────────────────────────────
+function IOSNavBar({ title = 'Title', dark = false, trailingIcon = true }) {
+  const muted = dark ? 'rgba(255,255,255,0.6)' : '#404040';
+  const text = dark ? '#fff' : '#000';
+  const pillIcon = (content) => (
+    <IOSGlassPill dark={dark}>
+      <div style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        {content}
+      </div>
+    </IOSGlassPill>
+  );
+  return (
+    <div style={{
+      display: 'flex', flexDirection: 'column', gap: 10,
+      paddingTop: 62, paddingBottom: 10, position: 'relative', zIndex: 5,
+    }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '0 16px',
+      }}>
+        {/* back chevron */}
+        {pillIcon(
+          <svg width="12" height="20" viewBox="0 0 12 20" fill="none" style={{ marginLeft: -1 }}>
+            <path d="M10 2L2 10l8 8" stroke={muted} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        )}
+        {/* trailing ellipsis */}
+        {trailingIcon && pillIcon(
+          <svg width="22" height="6" viewBox="0 0 22 6">
+            <circle cx="3" cy="3" r="2.5" fill={muted}/>
+            <circle cx="11" cy="3" r="2.5" fill={muted}/>
+            <circle cx="19" cy="3" r="2.5" fill={muted}/>
+          </svg>
+        )}
+      </div>
+      {/* large title */}
+      <div style={{
+        padding: '0 16px',
+        fontFamily: '-apple-system, system-ui',
+        fontSize: 34, fontWeight: 700, lineHeight: '41px',
+        color: text, letterSpacing: 0.4,
+      }}>{title}</div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Grouped list (inset card, r:26) + row (52px)
+// ─────────────────────────────────────────────────────────────
+function IOSListRow({ title, detail, icon, chevron = true, isLast = false, dark = false }) {
+  const text = dark ? '#fff' : '#000';
+  const sec = dark ? 'rgba(235,235,245,0.6)' : 'rgba(60,60,67,0.6)';
+  const ter = dark ? 'rgba(235,235,245,0.3)' : 'rgba(60,60,67,0.3)';
+  const sep = dark ? 'rgba(84,84,88,0.65)' : 'rgba(60,60,67,0.12)';
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', minHeight: 52,
+      padding: '0 16px', position: 'relative',
+      fontFamily: '-apple-system, system-ui', fontSize: 17,
+      letterSpacing: -0.43,
+    }}>
+      {icon && (
+        <div style={{
+          width: 30, height: 30, borderRadius: 7, background: icon,
+          marginRight: 12, flexShrink: 0,
+        }} />
+      )}
+      <div style={{ flex: 1, color: text }}>{title}</div>
+      {detail && <span style={{ color: sec, marginRight: 6 }}>{detail}</span>}
+      {chevron && (
+        <svg width="8" height="14" viewBox="0 0 8 14" style={{ flexShrink: 0 }}>
+          <path d="M1 1l6 6-6 6" stroke={ter} strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      )}
+      {!isLast && (
+        <div style={{
+          position: 'absolute', bottom: 0, right: 0,
+          left: icon ? 58 : 16, height: 0.5, background: sep,
+        }} />
+      )}
+    </div>
+  );
+}
+
+function IOSList({ header, children, dark = false }) {
+  const hc = dark ? 'rgba(235,235,245,0.6)' : 'rgba(60,60,67,0.6)';
+  const bg = dark ? '#1C1C1E' : '#fff';
+  return (
+    <div>
+      {header && (
+        <div style={{
+          fontFamily: '-apple-system, system-ui', fontSize: 13,
+          color: hc, textTransform: 'uppercase',
+          padding: '8px 36px 6px', letterSpacing: -0.08,
+        }}>{header}</div>
+      )}
+      <div style={{
+        background: bg, borderRadius: 26,
+        margin: '0 16px', overflow: 'hidden',
+      }}>{children}</div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Device frame
+// ─────────────────────────────────────────────────────────────
+function IOSDevice({
+  children, width = 402, height = 874, dark = false,
+  title, keyboard = false,
+}) {
+  return (
+    <div style={{
+      width, height, borderRadius: 48, overflow: 'hidden',
+      position: 'relative', background: dark ? '#000' : '#F2F2F7',
+      boxShadow: '0 40px 80px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.12)',
+      fontFamily: '-apple-system, system-ui, sans-serif',
+      WebkitFontSmoothing: 'antialiased',
+    }}>
+      {/* dynamic island */}
+      <div style={{
+        position: 'absolute', top: 11, left: '50%', transform: 'translateX(-50%)',
+        width: 126, height: 37, borderRadius: 24, background: '#000', zIndex: 50,
+      }} />
+      {/* status bar (absolute) */}
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 10 }}>
+        <IOSStatusBar dark={dark} />
+      </div>
+      {/* nav + content */}
+      <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+        {title !== undefined && <IOSNavBar title={title} dark={dark} />}
+        <div style={{ flex: 1, overflow: 'auto' }}>{children}</div>
+        {keyboard && <IOSKeyboard dark={dark} />}
+      </div>
+      {/* home indicator — always on top */}
+      <div style={{
+        position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 60,
+        height: 34, display: 'flex', justifyContent: 'center', alignItems: 'flex-end',
+        paddingBottom: 8, pointerEvents: 'none',
+      }}>
+        <div style={{
+          width: 139, height: 5, borderRadius: 100,
+          background: dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.25)',
+        }} />
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Keyboard — iOS 26 liquid glass
+// ─────────────────────────────────────────────────────────────
+function IOSKeyboard({ dark = false }) {
+  const glyph = dark ? 'rgba(255,255,255,0.7)' : '#595959';
+  const sugg = dark ? 'rgba(255,255,255,0.6)' : '#333';
+  const keyBg = dark ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.85)';
+
+  // special-key icons
+  const icons = {
+    shift: <svg width="19" height="17" viewBox="0 0 19 17"><path d="M9.5 1L1 9.5h4.5V16h8V9.5H18L9.5 1z" fill={glyph}/></svg>,
+    del: <svg width="23" height="17" viewBox="0 0 23 17"><path d="M7 1h13a2 2 0 012 2v11a2 2 0 01-2 2H7l-6-7.5L7 1z" fill="none" stroke={glyph} strokeWidth="1.6" strokeLinejoin="round"/><path d="M10 5l7 7M17 5l-7 7" stroke={glyph} strokeWidth="1.6" strokeLinecap="round"/></svg>,
+    ret: <svg width="20" height="14" viewBox="0 0 20 14"><path d="M18 1v6H4m0 0l4-4M4 7l4 4" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>,
+  };
+
+  const key = (content, { w, flex, ret, fs = 25, k } = {}) => (
+    <div key={k} style={{
+      height: 42, borderRadius: 8.5,
+      flex: flex ? 1 : undefined, width: w, minWidth: 0,
+      background: ret ? '#08f' : keyBg,
+      boxShadow: '0 1px 0 rgba(0,0,0,0.075)',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontFamily: '-apple-system, "SF Compact", system-ui',
+      fontSize: fs, fontWeight: 458, color: ret ? '#fff' : glyph,
+    }}>{content}</div>
+  );
+
+  const row = (keys, pad = 0) => (
+    <div style={{ display: 'flex', gap: 6.5, justifyContent: 'center', padding: `0 ${pad}px` }}>
+      {keys.map(l => key(l, { flex: true, k: l }))}
+    </div>
+  );
+
+  return (
+    <div style={{
+      position: 'relative', zIndex: 15, borderRadius: 27, overflow: 'hidden',
+      padding: '11px 0 2px',
+      display: 'flex', flexDirection: 'column', alignItems: 'center',
+      boxShadow: dark
+        ? '0 -2px 20px rgba(0,0,0,0.09)'
+        : '0 -1px 6px rgba(0,0,0,0.018), 0 -3px 20px rgba(0,0,0,0.012)',
+    }}>
+      {/* liquid glass bg — same recipe as nav pills */}
+      <div style={{
+        position: 'absolute', inset: 0, borderRadius: 27,
+        backdropFilter: 'blur(12px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+        background: dark ? 'rgba(120,120,128,0.14)' : 'rgba(255,255,255,0.25)',
+      }} />
+      <div style={{
+        position: 'absolute', inset: 0, borderRadius: 27,
+        boxShadow: dark
+          ? 'inset 1.5px 1.5px 1px rgba(255,255,255,0.15)'
+          : 'inset 1.5px 1.5px 1px rgba(255,255,255,0.7), inset -1px -1px 1px rgba(255,255,255,0.4)',
+        border: dark ? '0.5px solid rgba(255,255,255,0.15)' : '0.5px solid rgba(0,0,0,0.06)',
+        pointerEvents: 'none',
+      }} />
+
+      {/* autocorrect bar */}
+      <div style={{
+        display: 'flex', gap: 20, alignItems: 'center',
+        padding: '8px 22px 13px', width: '100%', boxSizing: 'border-box',
+        position: 'relative',
+      }}>
+        {['"The"', 'the', 'to'].map((w, i) => (
+          <React.Fragment key={i}>
+            {i > 0 && <div style={{ width: 1, height: 25, background: '#ccc', opacity: 0.3 }} />}
+            <div style={{
+              flex: 1, textAlign: 'center',
+              fontFamily: '-apple-system, system-ui', fontSize: 17,
+              color: sugg, letterSpacing: -0.43, lineHeight: '22px',
+            }}>{w}</div>
+          </React.Fragment>
+        ))}
+      </div>
+
+      {/* key layout */}
+      <div style={{
+        display: 'flex', flexDirection: 'column', gap: 13,
+        padding: '0 6.5px', width: '100%', boxSizing: 'border-box',
+        position: 'relative',
+      }}>
+        {row(['q','w','e','r','t','y','u','i','o','p'])}
+        {row(['a','s','d','f','g','h','j','k','l'], 20)}
+        <div style={{ display: 'flex', gap: 14.25, alignItems: 'center' }}>
+          {key(icons.shift, { w: 45, k: 'shift' })}
+          <div style={{ display: 'flex', gap: 6.5, flex: 1 }}>
+            {['z','x','c','v','b','n','m'].map(l => key(l, { flex: true, k: l }))}
+          </div>
+          {key(icons.del, { w: 45, k: 'del' })}
+        </div>
+        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          {key('ABC', { w: 92.25, fs: 18, k: 'abc' })}
+          {key('', { flex: true, k: 'space' })}
+          {key(icons.ret, { w: 92.25, ret: true, k: 'ret' })}
+        </div>
+      </div>
+
+      {/* bottom spacer (emoji+mic area, icons omitted) */}
+      <div style={{ height: 56, width: '100%', position: 'relative' }} />
+    </div>
+  );
+}
+
+Object.assign(window, {
+  IOSDevice, IOSStatusBar, IOSNavBar, IOSGlassPill, IOSList, IOSListRow, IOSKeyboard,
+});
+
+
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-omelette-chrome=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">
+          {children}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = (o) => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({ 2: 16, 3: 10 }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = (s) => {
+      const m = options.find((o) => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return <TweakSelect label={label} value={value} options={options}
+                        onChange={(s) => onChange(resolve(s))} />;
+  }
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({ label, value, options, onChange }) {
+  if (!options || !options.length) {
+    return (
+      <div className="twk-row twk-row-h">
+        <div className="twk-lbl"><span>{label}</span></div>
+        <input type="color" className="twk-swatch" value={value}
+               onChange={(e) => onChange(e.target.value)} />
+      </div>
+    );
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <TweakRow label={label}>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero, ...rest] = colors;
+          const sup = rest.slice(0, 4);
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    aria-label={colors.join(', ')} title={colors.join(' · ')}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {sup.length > 0 && (
+                <span>
+                  {sup.map((c, j) => <i key={j} style={{ background: c }} />)}
+                </span>
+              )}
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+// data.jsx — Bergwacht Getränkekasse v3
+// Single source of truth: members, drinks, transactions, requests, kasse.
+// Guthaben & Kassenbestände werden IMMER live aus den Transaktionen berechnet.
+
+// ─────────── Initial: Members ───────────
+const SEED_MEMBERS_TARGET = [
+  { id: 'sascha-m',   first: 'Sascha',   last: 'M.',  isAdmin: false, target: +12.50, color: '#c97a3a' },
+  { id: 'simone',     first: 'Simone',   last: '',    isAdmin: false, target: +4.00,  color: '#7d9b6a' },
+  { id: 'franzi',     first: 'Franzi',   last: '',    isAdmin: false, target: -3.50,  color: '#a85a4a' },
+  { id: 'laura',      first: 'Laura',    last: '',    isAdmin: true,  target: +25.00, color: '#b8924a' },
+  { id: 'nils',       first: 'Nils',     last: '',    isAdmin: false, target: +8.00,  color: '#6c8ba0' },
+  { id: 'sascha-b',   first: 'Sascha',   last: 'B.',  isAdmin: false, target: -1.50,  color: '#9d6e8a' },
+  { id: 'kyra',       first: 'Kyra',     last: '',    isAdmin: false, target: +15.50, color: '#8a7155' },
+  { id: 'catriona',   first: 'Catriona', last: '',    isAdmin: false, target: +2.00,  color: '#a07a4f' },
+  { id: 'maria',      first: 'Maria',    last: '',    isAdmin: false, target: -7.00,  color: '#5e7a8e' },
+  { id: 'sonja',      first: 'Sonja',   last: '',     isAdmin: false, target: +6.50,  color: '#8e6a9a' },
+  { id: 'ben',        first: 'Ben',      last: '',    isAdmin: false, target: +30.00, color: '#7a8f5e' },
+  { id: 'jonathan',   first: 'Jonathan', last: '',    isAdmin: false, target: 0.00,   color: '#8e6f55' },
+  { id: 'christoph',  first: 'Christoph',last: '',    isAdmin: false, target: +9.00,  color: '#6e8a8a' },
+  { id: 'flo',        first: 'Flo',      last: '',    isAdmin: false, target: -12.00, color: '#a5694a' },
+];
+
+const SEED_MEMBERS = SEED_MEMBERS_TARGET.map(({ target, ...rest }) => ({
+  ...rest,
+  short: (rest.first[0] + (rest.last[0] || rest.first[1] || '')).toUpperCase(),
+  email: rest.first.toLowerCase().replace(/\./g,'') + (rest.last ? '.' + rest.last.toLowerCase().replace(/\./g,'') : '') + '@bw-za.de',
+}));
+
+// ─────────── Initial: Drinks catalog ───────────
+const SEED_DRINKS = [
+  { id: 'bier-klein', name: 'Bier klein',      price: 1.20, emoji: '🍺', category: 'alkoholisch',  active: true },
+  { id: 'bier-gross', name: 'Bier groß',       price: 1.80, emoji: '🍺', category: 'alkoholisch',  active: true },
+  { id: 'cola',       name: 'Cola',            price: 1.20, emoji: '🥤', category: 'alkoholfrei',  active: true },
+  { id: 'spezi',      name: 'Spezi',           price: 1.20, emoji: '🥤', category: 'alkoholfrei',  active: true },
+  { id: 'limo-z',     name: 'Limo Zitrone',    price: 1.20, emoji: '🍋', category: 'alkoholfrei',  active: true },
+  { id: 'limo-o',     name: 'Limo Orange',     price: 1.20, emoji: '🍊', category: 'alkoholfrei',  active: true },
+  { id: 'limo-k',     name: 'Kräuterlimo',     price: 1.20, emoji: '🌿', category: 'alkoholfrei',  active: true },
+  { id: 'eistee',     name: 'Eistee',          price: 1.20, emoji: '🧊', category: 'alkoholfrei',  active: true },
+  { id: 'apfel',      name: 'Apfelschorle',    price: 1.20, emoji: '🍎', category: 'alkoholfrei',  active: true },
+  { id: 'rote',       name: 'Rote Schorle',    price: 1.20, emoji: '🍷', category: 'alkoholfrei',  active: true },
+  { id: 'maracuja',   name: 'Maracuja Schorle',price: 1.30, emoji: '🧃', category: 'alkoholfrei',  active: true },
+];
+
+// ─────────── Categories ───────────
+const CATEGORIES = [
+  { id: 'alkoholfrei', label: 'Alkoholfrei' },
+  { id: 'alkoholisch', label: 'Alkoholisch' },
+  { id: 'sonstiges',   label: 'Sonstiges' },
+];
+
+// ─────────── ID helper ───────────
+let _idCounter = 1;
+const newId = (prefix) => prefix + '_' + Date.now().toString(36) + (_idCounter++).toString(36);
+
+// ─────────── Number formatting (German locale, tabular) ───────────
+const fmt = (n) => Math.abs(n).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtSigned = (n) => (n > 0 ? '+ ' : n < 0 ? '− ' : '') + fmt(n);
+const fmtBal = (n) => (n < 0 ? '− ' : '') + fmt(n);
+const round2 = (n) => Math.round(n * 100) / 100;
+
+// ─────────── Seed transactions ───────────
+// Produce deterministic transactions whose sums match SEED_MEMBERS_TARGET.
+// Strategy per member: one or two paypal/cash topups, a handful of drink purchases, optional correction.
+
+function seedTransactions() {
+  const memberTxs = [];
+  const kasseTxs = [];
+  const requests = [];
+  const now = Date.now();
+  const HOUR = 3600 * 1000;
+  const DAY = 24 * HOUR;
+
+  // PRNG (deterministic)
+  let seed = 42;
+  const rand = () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+  const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+
+  const drinkIdsAlcfree = SEED_DRINKS.filter(d => d.category === 'alkoholfrei').map(d => d.id);
+  const drinkIdsAlc = SEED_DRINKS.filter(d => d.category === 'alkoholisch').map(d => d.id);
+  const drinkPrices = Object.fromEntries(SEED_DRINKS.map(d => [d.id, d.price]));
+
+  SEED_MEMBERS_TARGET.forEach((m, idx) => {
+    // Pick a drink count: 4–18 drinks
+    const drinkCount = 4 + Math.floor(rand() * 15);
+    // Distribute over the last 40 days
+    const drinkTotal = [];
+    let drinkSum = 0;
+    for (let i = 0; i < drinkCount; i++) {
+      const drinkId = rand() < 0.35 ? pick(drinkIdsAlc) : pick(drinkIdsAlcfree);
+      const price = drinkPrices[drinkId];
+      const ts = now - Math.floor(rand() * 40 * DAY) - 1 * HOUR;
+      drinkTotal.push({ drinkId, price, ts });
+      drinkSum += price;
+    }
+    drinkTotal.sort((a, b) => a.ts - b.ts); // chronological
+
+    // total topups needed = target + drinkSum
+    const topupsNeeded = round2(m.target + drinkSum);
+
+    // Split topups into 1–3 chunks of cash/paypal
+    let chunks;
+    if (topupsNeeded <= 0) {
+      chunks = []; // shouldn't normally happen
+    } else if (topupsNeeded <= 12) {
+      chunks = [topupsNeeded];
+    } else if (topupsNeeded <= 35) {
+      const a = round2(topupsNeeded * (0.4 + rand() * 0.2));
+      chunks = [a, round2(topupsNeeded - a)];
+    } else {
+      const a = round2(topupsNeeded * (0.3 + rand() * 0.15));
+      const b = round2(topupsNeeded * (0.3 + rand() * 0.15));
+      chunks = [a, b, round2(topupsNeeded - a - b)];
+    }
+
+    // Add topups before the first drink (or spread over time)
+    chunks.forEach((amount, i) => {
+      const ts = now - (60 - i * 15) * DAY - Math.floor(rand() * 6 * HOUR);
+      const method = rand() < 0.55 ? 'paypal' : 'cash';
+      const memberTxId = newId('mt');
+      const kasseTxId = newId('kt');
+      memberTxs.push({
+        id: memberTxId,
+        memberId: m.id,
+        type: method === 'cash' ? 'topup-cash' : 'topup-paypal',
+        amount: +amount,
+        ts,
+        note: method === 'cash' ? 'Bar aufgeladen' : 'PayPal Aufladung',
+        linkedKasseId: kasseTxId,
+      });
+      kasseTxs.push({
+        id: kasseTxId,
+        type: 'deposit',
+        account: method === 'cash' ? 'bar' : 'paypal',
+        amount: +amount,
+        ts,
+        note: 'Einzahlung ' + m.first + (m.last ? ' ' + m.last : ''),
+        linkedMemberId: m.id,
+        linkedMemberTxId: memberTxId,
+      });
+    });
+
+    // Add drink transactions
+    drinkTotal.forEach(d => {
+      memberTxs.push({
+        id: newId('mt'),
+        memberId: m.id,
+        type: 'drink',
+        amount: -d.price,
+        ts: d.ts,
+        drinkId: d.drinkId,
+      });
+    });
+  });
+
+  // Add purchases (Getränkemarkt etc.) — only reduce kasse, not member balances
+  kasseTxs.push({
+    id: newId('kt'),
+    type: 'purchase',
+    account: 'bar',
+    amount: -120.00,
+    ts: now - 18 * DAY,
+    note: 'Getränkemarkt 24.04.',
+  });
+  kasseTxs.push({
+    id: newId('kt'),
+    type: 'purchase',
+    account: 'paypal',
+    amount: -45.00,
+    ts: now - 7 * DAY,
+    note: 'Nachschub online bestellt',
+  });
+
+  // Add one open paypal topup request for demo
+  requests.push({
+    id: newId('rq'),
+    memberId: 'franzi',
+    amount: 10.00,
+    ts: now - 4 * HOUR,
+    status: 'open',
+    note: 'Schulden ausgleichen',
+  });
+  requests.push({
+    id: newId('rq'),
+    memberId: 'maria',
+    amount: 20.00,
+    ts: now - 26 * HOUR,
+    status: 'open',
+    note: '',
+  });
+  requests.push({
+    id: newId('rq'),
+    memberId: 'flo',
+    amount: 15.00,
+    ts: now - 36 * HOUR,
+    status: 'open',
+    note: 'für die nächste Übung',
+  });
+
+  // Sort
+  memberTxs.sort((a, b) => b.ts - a.ts);
+  kasseTxs.sort((a, b) => b.ts - a.ts);
+  requests.sort((a, b) => b.ts - a.ts);
+
+  return { memberTxs, kasseTxs, requests };
+}
+
+// ─────────── Live computed selectors ───────────
+function computeMemberBalance(state, memberId) {
+  return state.memberTxs
+    .filter(t => t.memberId === memberId)
+    .reduce((s, t) => s + t.amount, 0);
+}
+
+function computeKasseBar(state) {
+  return state.kasseTxs.filter(t => t.account === 'bar').reduce((s, t) => s + t.amount, 0);
+}
+function computeKassePayPal(state) {
+  return state.kasseTxs.filter(t => t.account === 'paypal').reduce((s, t) => s + t.amount, 0);
+}
+function computeKasseTotal(state) {
+  return computeKasseBar(state) + computeKassePayPal(state);
+}
+function computeMemberSum(state) {
+  return state.members.reduce((s, m) => s + computeMemberBalance(state, m.id), 0);
+}
+function computeDeckung(state) {
+  return computeKasseTotal(state) - computeMemberSum(state);
+}
+
+// ─────────── Action helpers ───────────
+// Each helper takes (state) and returns NEW state.
+
+function actBookDrink(state, memberId, drinkId) {
+  const d = state.drinks.find(x => x.id === drinkId);
+  if (!d) return state;
+  const tx = {
+    id: newId('mt'),
+    memberId,
+    type: 'drink',
+    amount: -d.price,
+    ts: Date.now(),
+    drinkId,
+  };
+  return { ...state, memberTxs: [tx, ...state.memberTxs] };
+}
+
+function actStornoTx(state, txId, note) {
+  const orig = state.memberTxs.find(t => t.id === txId);
+  if (!orig) return state;
+  const storno = {
+    id: newId('mt'),
+    memberId: orig.memberId,
+    type: 'storno',
+    amount: -orig.amount,
+    ts: Date.now(),
+    stornoOf: orig.id,
+    note: note || 'Rückgängig',
+    drinkId: orig.drinkId,
+  };
+  const newMemberTxs = [storno, ...state.memberTxs];
+  // If original had linked kasse (i.e. it was a topup), reverse the kasse side too
+  let newKasseTxs = state.kasseTxs;
+  if (orig.linkedKasseId) {
+    const origK = state.kasseTxs.find(k => k.id === orig.linkedKasseId);
+    if (origK) {
+      const kStorno = {
+        id: newId('kt'),
+        type: 'correction',
+        account: origK.account,
+        amount: -origK.amount,
+        ts: Date.now(),
+        note: 'Storno: ' + (note || (origK.note || 'Aufladung')),
+        stornoOf: origK.id,
+        linkedMemberId: orig.memberId,
+      };
+      newKasseTxs = [kStorno, ...newKasseTxs];
+    }
+  }
+  return { ...state, memberTxs: newMemberTxs, kasseTxs: newKasseTxs };
+}
+
+function actTopupCash(state, memberId, amount, note) {
+  const memberTxId = newId('mt');
+  const kasseTxId = newId('kt');
+  const ts = Date.now();
+  const m = state.members.find(x => x.id === memberId);
+  const memberTx = {
+    id: memberTxId, memberId, type: 'topup-cash', amount: +amount, ts,
+    note: note || 'Bar aufgeladen',
+    linkedKasseId: kasseTxId,
+  };
+  const kasseTx = {
+    id: kasseTxId, type: 'deposit', account: 'bar', amount: +amount, ts,
+    note: 'Einzahlung ' + (m ? m.first + (m.last ? ' ' + m.last : '') : memberId),
+    linkedMemberId: memberId, linkedMemberTxId: memberTxId,
+  };
+  return {
+    ...state,
+    memberTxs: [memberTx, ...state.memberTxs],
+    kasseTxs: [kasseTx, ...state.kasseTxs],
+  };
+}
+
+function actCorrectMember(state, memberId, amount, note) {
+  const tx = {
+    id: newId('mt'),
+    memberId, type: 'correction',
+    amount: +amount, ts: Date.now(),
+    note,
+  };
+  return { ...state, memberTxs: [tx, ...state.memberTxs] };
+}
+
+function actRequestPayPal(state, memberId, amount) {
+  const req = {
+    id: newId('rq'), memberId, amount: +amount, ts: Date.now(),
+    status: 'open', note: '',
+  };
+  return { ...state, requests: [req, ...state.requests] };
+}
+
+function actApproveRequest(state, requestId) {
+  const req = state.requests.find(r => r.id === requestId);
+  if (!req || req.status !== 'open') return state;
+  const m = state.members.find(x => x.id === req.memberId);
+  const ts = Date.now();
+  const memberTxId = newId('mt');
+  const kasseTxId = newId('kt');
+  const memberTx = {
+    id: memberTxId, memberId: req.memberId, type: 'topup-paypal',
+    amount: +req.amount, ts,
+    note: 'PayPal Aufladung',
+    linkedKasseId: kasseTxId, linkedRequestId: req.id,
+  };
+  const kasseTx = {
+    id: kasseTxId, type: 'deposit', account: 'paypal', amount: +req.amount, ts,
+    note: 'PayPal ' + (m ? m.first + (m.last ? ' ' + m.last : '') : req.memberId),
+    linkedMemberId: req.memberId, linkedMemberTxId: memberTxId,
+  };
+  return {
+    ...state,
+    memberTxs: [memberTx, ...state.memberTxs],
+    kasseTxs: [kasseTx, ...state.kasseTxs],
+    requests: state.requests.map(r => r.id === requestId ? { ...r, status: 'approved', resolvedTs: ts } : r),
+  };
+}
+
+function actRejectRequest(state, requestId, note) {
+  return {
+    ...state,
+    requests: state.requests.map(r => r.id === requestId
+      ? { ...r, status: 'rejected', resolvedTs: Date.now(), rejectionNote: note || '' }
+      : r),
+  };
+}
+
+function actKassePurchase(state, account, amount, note) {
+  const tx = {
+    id: newId('kt'), type: 'purchase', account,
+    amount: -Math.abs(amount), ts: Date.now(),
+    note,
+  };
+  return { ...state, kasseTxs: [tx, ...state.kasseTxs] };
+}
+
+function actKasseTransfer(state, fromAccount, amount) {
+  const toAccount = fromAccount === 'bar' ? 'paypal' : 'bar';
+  const ts = Date.now();
+  const linkId = newId('tr');
+  const out = {
+    id: newId('kt'), type: 'transfer-out', account: fromAccount,
+    amount: -Math.abs(amount), ts,
+    note: 'Umbuchung → ' + (toAccount === 'bar' ? 'Bar' : 'PayPal'),
+    linkedTransferId: linkId,
+  };
+  const inn = {
+    id: newId('kt'), type: 'transfer-in', account: toAccount,
+    amount: +Math.abs(amount), ts: ts + 1,
+    note: 'Umbuchung ← ' + (fromAccount === 'bar' ? 'Bar' : 'PayPal'),
+    linkedTransferId: linkId,
+  };
+  return { ...state, kasseTxs: [inn, out, ...state.kasseTxs] };
+}
+
+function actKasseCorrection(state, account, amount, note) {
+  const tx = {
+    id: newId('kt'), type: 'correction', account,
+    amount: +amount, ts: Date.now(),
+    note,
+  };
+  return { ...state, kasseTxs: [tx, ...state.kasseTxs] };
+}
+
+function actAddMember(state, { first, last, email }) {
+  const id = (first + '-' + last).toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const color = '#8e6a9a';
+  const m = {
+    id, first, last, email,
+    short: (first[0] + (last[0] || first[1] || '')).toUpperCase(),
+    color, isAdmin: false, invitePending: true,
+  };
+  return { ...state, members: [...state.members, m] };
+}
+
+function actToggleDrinkActive(state, drinkId) {
+  return {
+    ...state,
+    drinks: state.drinks.map(d => d.id === drinkId ? { ...d, active: !d.active } : d),
+  };
+}
+
+function actAddDrink(state, drink) {
+  const id = drink.name.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+  return {
+    ...state,
+    drinks: [...state.drinks, { ...drink, id, active: true }],
+  };
+}
+
+function actEditDrink(state, drinkId, patch) {
+  return {
+    ...state,
+    drinks: state.drinks.map(d => d.id === drinkId ? { ...d, ...patch } : d),
+  };
+}
+
+// ─────────── Initial state factory ───────────
+function makeInitialState() {
+  const { memberTxs, kasseTxs, requests } = seedTransactions();
+  return {
+    members: SEED_MEMBERS,
+    drinks: SEED_DRINKS,
+    memberTxs,
+    kasseTxs,
+    requests,
+  };
+}
+
+// Export everything
+Object.assign(window, {
+  SEED_MEMBERS, SEED_DRINKS, CATEGORIES,
+  fmt, fmtSigned, fmtBal, round2, newId,
+  computeMemberBalance, computeKasseBar, computeKassePayPal,
+  computeKasseTotal, computeMemberSum, computeDeckung,
+  actBookDrink, actStornoTx, actTopupCash, actCorrectMember,
+  actRequestPayPal, actApproveRequest, actRejectRequest,
+  actKassePurchase, actKasseTransfer, actKasseCorrection,
+  actAddMember, actToggleDrinkActive, actAddDrink, actEditDrink,
+  makeInitialState,
+});
+
+// components.jsx — v3 Bergwacht Getränkekasse
+// Technische, kantige Optik: Archivo + Inter + Mono. Weißer Text, kühles Glas, Amber-Akzent.
+
+const { useState: useStateC, useEffect: useEffectC, useRef: useRefC, useMemo: useMemoC } = React;
+
+// ─────────── BergMark ───────────
+function BergMark({ size = 22, color = 'var(--bwza-amber)' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
+      <path d="M16 3 L29 27 L3 27 Z" stroke={color} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9.5 22 L13 16 L16.5 20 L20 14 L24 22 Z" fill={color} fillOpacity="0.35" />
+      <path d="M14.5 11 L16 8 L17.5 11 Z" fill={color} />
+    </svg>
+  );
+}
+
+// ─────────── Glass surfaces ───────────
+function Glass({ children, style = {}, tone = 'dark', onClick, ...rest }) {
+  const tones = {
+    dark:  { bg: 'var(--bwza-glass)',        line: 'var(--bwza-glass-line)' },
+    raise: { bg: 'var(--bwza-glass-raise)',  line: 'var(--bwza-glass-line-up)' },
+    amber: { bg: 'var(--bwza-glass-amber)',  line: 'rgba(255,200,140,0.30)' },
+    rescue:{ bg: 'var(--bwza-glass-rescue)', line: 'rgba(220,80,60,0.35)' },
+  };
+  const t = tones[tone] || tones.dark;
+  return (
+    <div
+      onClick={onClick}
+      style={{
+        position: 'relative',
+        background: t.bg,
+        backdropFilter: 'var(--bwza-blur-glass)',
+        WebkitBackdropFilter: 'var(--bwza-blur-glass)',
+        border: `1px solid ${t.line}`,
+        boxShadow: 'var(--bwza-shadow-card)',
+        ...style,
+      }}
+      {...rest}
+    >
+      {children}
+    </div>
+  );
+}
+
+function ShineEdge({ radius = 28 }) {
+  return (
+    <div style={{
+      position: 'absolute', inset: 0, borderRadius: radius, pointerEvents: 'none',
+      background: 'linear-gradient(180deg, rgba(255,255,255,0.10) 0%, transparent 24%)',
+    }} />
+  );
+}
+
+// ─────────── Avatar ───────────
+function Avatar({ member, size = 38 }) {
+  return (
+    <div style={{
+      width: size, height: size, borderRadius: 999, background: member.color, flex: `0 0 ${size}px`,
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      color: '#fff', fontWeight: 700, fontSize: Math.round(size * 0.36),
+      fontFamily: 'var(--bwza-font-display)', letterSpacing: 0,
+      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 0 0 1px rgba(0,0,0,0.4)',
+    }}>{member.short}</div>
+  );
+}
+
+// ─────────── Buttons ───────────
+function GlassButton({ children, variant = 'primary', onClick, disabled, full, size = 'md', style = {}, icon }) {
+  const sizes = {
+    sm: { pad: '9px 13px',  font: 12.5, radius: 11 },
+    md: { pad: '13px 18px', font: 14,   radius: 13 },
+    lg: { pad: '15px 20px', font: 15,   radius: 14 },
+  };
+  const sz = sizes[size];
+  const variants = {
+    primary: {
+      background: 'linear-gradient(180deg, oklch(85% 0.16 70), oklch(66% 0.17 55))',
+      color: '#1a0e02', fontWeight: 700,
+      boxShadow: 'var(--bwza-shadow-amber)', border: 'none',
+    },
+    danger: {
+      background: 'linear-gradient(180deg, oklch(72% 0.21 25), oklch(55% 0.21 25))',
+      color: '#fff', fontWeight: 700,
+      boxShadow: 'var(--bwza-shadow-rescue)', border: 'none',
+    },
+    success: {
+      background: 'linear-gradient(180deg, oklch(78% 0.17 145), oklch(60% 0.16 145))',
+      color: '#0a1a0a', fontWeight: 700,
+      boxShadow: '0 8px 24px rgba(80,160,90,0.35), inset 0 1px 0 rgba(255,255,255,0.35)', border: 'none',
+    },
+    ghost: {
+      background: 'rgba(255,255,255,0.04)', color: 'var(--bwza-ink)', fontWeight: 600,
+      border: '1px solid var(--bwza-glass-line-up)',
+    },
+    quiet: {
+      background: 'transparent', color: 'var(--bwza-ink-dim)', fontWeight: 600,
+      border: '1px solid transparent',
+    },
+  };
+  const v = variants[variant] || variants.primary;
+  return (
+    <button onClick={onClick} disabled={disabled} style={{
+      all: 'unset', cursor: disabled ? 'not-allowed' : 'pointer',
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
+      padding: sz.pad, borderRadius: sz.radius, fontSize: sz.font,
+      fontFamily: 'var(--bwza-font-ui)', letterSpacing: 0.1,
+      width: full ? '100%' : undefined,
+      boxSizing: 'border-box', textAlign: 'center',
+      opacity: disabled ? 0.4 : 1,
+      transition: 'transform var(--bwza-dur-fast) var(--bwza-ease)',
+      ...v,
+      ...style,
+    }}>
+      {icon}
+      <span>{children}</span>
+    </button>
+  );
+}
+
+// ─────────── Inputs ───────────
+function GlassInput({ label, type = 'text', value, onChange, placeholder, suffix, prefix, error, autoFocus, hint, mono, big }) {
+  const [focus, setFocus] = useStateC(false);
+  return (
+    <label style={{ display: 'block' }}>
+      {label && (
+        <div className="bwza-eyebrow" style={{
+          marginBottom: 6, paddingLeft: 2,
+          color: error ? 'var(--bwza-rescue-soft)' : 'var(--bwza-ink-mute)',
+        }}>{label}</div>
+      )}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 8,
+        padding: big ? '14px 16px' : '12px 14px', borderRadius: 13,
+        background: 'rgba(255,255,255,0.03)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        border: '1px solid ' + (error ? 'rgba(220,80,60,0.6)' : focus ? 'rgba(244,181,106,0.5)' : 'var(--bwza-glass-line)'),
+        boxShadow: focus ? '0 0 0 4px rgba(217,138,74,0.13)' : 'none',
+        transition: 'border-color var(--bwza-dur) var(--bwza-ease), box-shadow var(--bwza-dur) var(--bwza-ease)',
+      }}>
+        {prefix}
+        <input
+          type={type} value={value} onChange={onChange} placeholder={placeholder} autoFocus={autoFocus}
+          onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
+          style={{
+            all: 'unset', flex: 1, minWidth: 0,
+            color: 'var(--bwza-ink)',
+            fontFamily: mono ? 'var(--bwza-font-mono)' : 'var(--bwza-font-ui)',
+            fontSize: big ? 18 : 15, fontWeight: 500,
+          }}
+        />
+        {suffix}
+      </div>
+      {(hint || error) && (
+        <div style={{
+          fontSize: 11, marginTop: 6, paddingLeft: 2, lineHeight: 1.4,
+          color: error ? 'var(--bwza-rescue-soft)' : 'var(--bwza-ink-mute)',
+        }}>{error || hint}</div>
+      )}
+    </label>
+  );
+}
+
+// Numeric input — formatted as money, mono
+function MoneyInput({ label, value, onChange, placeholder = '0,00', signed = false, hint, autoFocus }) {
+  return (
+    <GlassInput
+      label={label} value={value} onChange={onChange}
+      placeholder={placeholder} mono big hint={hint} autoFocus={autoFocus}
+      prefix={signed ? null : <span style={{ fontFamily: 'var(--bwza-font-display)', fontWeight: 700, fontSize: 16, color: 'var(--bwza-ink-mute)' }}>€</span>}
+      suffix={signed ? <span style={{ fontFamily: 'var(--bwza-font-display)', fontWeight: 700, fontSize: 16, color: 'var(--bwza-ink-mute)' }}>€</span> : null}
+    />
+  );
+}
+
+// ─────────── Role switcher (very visible) ───────────
+function RoleSwitcher({ role, onChange }) {
+  return (
+    <div style={{
+      display: 'flex', padding: 3, gap: 0, borderRadius: 999,
+      background: 'rgba(0,0,0,0.55)',
+      backdropFilter: 'var(--bwza-blur-glass)',
+      WebkitBackdropFilter: 'var(--bwza-blur-glass)',
+      border: '1px solid var(--bwza-glass-line-up)',
+      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06)',
+    }}>
+      {[
+        { id: 'mitglied',  label: 'Mitglied',  glow: 'amber' },
+        { id: 'verwalter', label: 'Verwalter', glow: 'rescue' },
+      ].map(o => {
+        const on = role === o.id;
+        return (
+          <button key={o.id} onClick={() => onChange(o.id)} style={{
+            all: 'unset', cursor: 'pointer',
+            padding: '7px 14px', borderRadius: 999,
+            fontFamily: 'var(--bwza-font-display)', fontWeight: 700,
+            fontSize: 11.5, letterSpacing: 0.6, textTransform: 'uppercase',
+            color: on ? (o.id === 'verwalter' ? '#fff' : '#1a0e02') : 'var(--bwza-ink-dim)',
+            background: on
+              ? (o.id === 'verwalter'
+                  ? 'linear-gradient(180deg, oklch(72% 0.21 25), oklch(55% 0.21 25))'
+                  : 'linear-gradient(180deg, oklch(85% 0.16 70), oklch(66% 0.17 55))')
+              : 'transparent',
+            boxShadow: on ? 'inset 0 1px 0 rgba(255,255,255,0.4), 0 4px 12px rgba(0,0,0,0.3)' : 'none',
+            transition: 'all var(--bwza-dur) var(--bwza-ease)',
+          }}>{o.label}</button>
+        );
+      })}
+    </div>
+  );
+}
+
+// ─────────── Top bar ───────────
+function TopBar({ role, onChangeRole, leading, trailing }) {
+  return (
+    <div style={{
+      padding: '50px var(--bwza-page-x) 10px',
+      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      gap: 8, position: 'relative', zIndex: 5,
+    }}>
+      {leading || (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+          <BergMark size={24} />
+          <div style={{ lineHeight: 1.05 }}>
+            <div style={{
+              fontFamily: 'var(--bwza-font-display)', fontSize: 13, fontWeight: 800,
+              color: 'var(--bwza-ink)', letterSpacing: 0.4, textTransform: 'uppercase',
+            }}>Getränkekasse</div>
+            <div className="bwza-eyebrow" style={{ fontSize: 9 }}>BWZA · Demo</div>
+          </div>
+        </div>
+      )}
+      {onChangeRole && <RoleSwitcher role={role} onChange={onChangeRole} />}
+      {trailing}
+    </div>
+  );
+}
+
+// ─────────── Sub-header (page title strip) ───────────
+function PageHeader({ title, subtitle, onBack, trailing }) {
+  return (
+    <div style={{
+      padding: '4px var(--bwza-page-x) 14px',
+      display: 'flex', alignItems: 'flex-start', gap: 12,
+    }}>
+      {onBack && (
+        <button onClick={onBack} style={{
+          all: 'unset', cursor: 'pointer', padding: 6, marginLeft: -6,
+          borderRadius: 999, color: 'var(--bwza-ink)',
+        }}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      )}
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{
+          fontFamily: 'var(--bwza-font-display)', fontSize: 26, fontWeight: 800,
+          color: 'var(--bwza-ink)', letterSpacing: -0.4, lineHeight: 1.05,
+        }}>{title}</div>
+        {subtitle && (
+          <div style={{ marginTop: 4, fontSize: 12.5, color: 'var(--bwza-ink-mute)' }}>{subtitle}</div>
+        )}
+      </div>
+      {trailing}
+    </div>
+  );
+}
+
+// ─────────── Bottom nav ───────────
+function BottomNav({ active, onChange, items }) {
+  return (
+    <div style={{
+      position: 'absolute', left: 12, right: 12, bottom: 18,
+      borderRadius: 24, padding: 5,
+      background: 'rgba(8,10,12,0.78)',
+      backdropFilter: 'var(--bwza-blur-nav)',
+      WebkitBackdropFilter: 'var(--bwza-blur-nav)',
+      border: '1px solid var(--bwza-glass-line-up)',
+      boxShadow: 'var(--bwza-shadow-nav)',
+      display: 'grid', gridTemplateColumns: `repeat(${items.length},1fr)`, gap: 2,
+      zIndex: 30,
+    }}>
+      {items.map(it => {
+        const on = it.id === active;
+        return (
+          <button key={it.id} onClick={() => onChange(it.id)} style={{
+            all: 'unset', cursor: 'pointer',
+            display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3,
+            padding: '10px 0 8px', borderRadius: 20,
+            color: on ? '#fff' : 'var(--bwza-ink-mute)',
+            background: on ? 'linear-gradient(180deg, rgba(217,138,74,0.34), rgba(217,138,74,0.10))' : 'transparent',
+            boxShadow: on ? 'inset 0 1px 0 rgba(255,255,255,0.2), inset 0 0 0 1px rgba(255,200,140,0.3)' : 'none',
+            transition: 'all .18s ease',
+            position: 'relative',
+          }}>
+            {it.icon}
+            <span style={{ fontFamily: 'var(--bwza-font-display)', fontSize: 10, fontWeight: 700, letterSpacing: 0.5, textTransform: 'uppercase' }}>{it.label}</span>
+            {it.badge ? (
+              <span style={{
+                position: 'absolute', top: 6, right: '50%', marginRight: -22,
+                minWidth: 16, height: 16, padding: '0 4px', borderRadius: 999,
+                background: 'oklch(62% 0.21 25)', color: '#fff',
+                fontFamily: 'var(--bwza-font-display)', fontSize: 9, fontWeight: 800,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>{it.badge}</span>
+            ) : null}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// Nav icons used by bottom nav
+const NAV_ICONS = {
+  theke: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><rect x="10" y="13" width="4" height="6"/>
+    </svg>
+  ),
+  buchen: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <path d="M8 3h8l-1 5a4 4 0 11-6 0z"/><path d="M10 13v7M14 13v7M9 20h6"/>
+    </svg>
+  ),
+  aufladen: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 11h18"/><path d="M12 14v4M10 16h4"/>
+    </svg>
+  ),
+  verlauf: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <path d="M4 19V5M4 19h16"/><rect x="7" y="13" width="3" height="6"/><rect x="12" y="9" width="3" height="10"/><rect x="17" y="6" width="3" height="13"/>
+    </svg>
+  ),
+  members: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <circle cx="9" cy="9" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="8" r="2.5"/><path d="M15 14h.5c2.5 0 5 1.5 5 5"/>
+    </svg>
+  ),
+  invite: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <path d="M16 11a4 4 0 100-8 4 4 0 000 8z"/><path d="M3 21c0-4 4-7 9-7"/><path d="M19 16v6M16 19h6"/>
+    </svg>
+  ),
+  drinks: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <path d="M5 3h14l-1.5 7a4 4 0 01-4 3.2h-3a4 4 0 01-4-3.2L5 3z"/><path d="M12 13.2V20M9 20h6"/>
+    </svg>
+  ),
+  requests: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 14h4"/>
+    </svg>
+  ),
+  kasse: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" width="20" height="20">
+      <rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="12" cy="15" r="1.5"/>
+    </svg>
+  ),
+};
+
+// ─────────── Stat card ───────────
+function StatCard({ eyebrow, value, sub, valueColor }) {
+  return (
+    <Glass style={{ borderRadius: 16, padding: '11px 13px', flex: 1 }}>
+      <div className="bwza-eyebrow">{eyebrow}</div>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginTop: 4 }}>
+        <span className="bwza-num" style={{
+          fontFamily: 'var(--bwza-font-display)', fontSize: 22, fontWeight: 700,
+          color: valueColor || 'var(--bwza-ink)', letterSpacing: -0.6,
+        }}>{value}</span>
+        {sub && <span style={{ fontSize: 10.5, color: 'var(--bwza-ink-mute)', fontFamily: 'var(--bwza-font-ui)' }}>{sub}</span>}
+      </div>
+    </Glass>
+  );
+}
+
+// ─────────── Flash toast ───────────
+function Flash({ flash }) {
+  if (!flash) return null;
+  return (
+    <div style={{
+      position: 'absolute', top: 100, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 90,
+      pointerEvents: 'none',
+    }}>
+      <div style={{
+        padding: '11px 16px', borderRadius: 14,
+        background: 'rgba(10,12,14,0.92)',
+        backdropFilter: 'var(--bwza-blur-glass)',
+        WebkitBackdropFilter: 'var(--bwza-blur-glass)',
+        border: flash.tone === 'danger' ? '1px solid rgba(220,80,60,0.55)'
+              : flash.tone === 'success' ? '1px solid rgba(120,180,90,0.5)'
+              : '1px solid rgba(244,181,106,0.4)',
+        boxShadow: '0 14px 40px rgba(0,0,0,0.5)',
+        animation: 'flashIn .25s ease',
+        display: 'flex', alignItems: 'center', gap: 10, maxWidth: 330,
+      }}>
+        <span style={{ fontSize: 18 }}>{flash.glyph || '✓'}</span>
+        <div>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 13, fontWeight: 700,
+            color: 'var(--bwza-ink)', letterSpacing: 0.1,
+          }}>{flash.title}</div>
+          {flash.sub && <div style={{ fontSize: 11, color: 'var(--bwza-ink-mute)', marginTop: 1 }}>{flash.sub}</div>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────── Empty state ───────────
+function EmptyState({ title, sub, big }) {
+  return (
+    <div style={{
+      padding: big ? '50px 30px' : '30px 24px', textAlign: 'center',
+      display: 'flex', flexDirection: 'column', alignItems: 'center',
+    }}>
+      <div style={{ marginBottom: 12, opacity: 0.7 }}>
+        <svg width={big ? 120 : 80} height={big ? 60 : 40} viewBox="0 0 120 60" fill="none">
+          <path d="M0 58 L20 30 L35 42 L55 18 L75 35 L92 22 L120 58 Z" fill="rgba(217,138,74,0.18)" stroke="rgba(217,138,74,0.4)" strokeWidth="1" strokeLinejoin="round"/>
+          <path d="M50 24 L55 18 L60 24 L57 22 L55 23 L53 22 Z" fill="rgba(255,255,255,0.5)"/>
+        </svg>
+      </div>
+      <div style={{ fontFamily: 'var(--bwza-font-display)', fontSize: 17, color: 'var(--bwza-ink)', fontWeight: 700 }}>{title}</div>
+      {sub && <div style={{ marginTop: 5, fontSize: 12.5, color: 'var(--bwza-ink-mute)', maxWidth: 260, lineHeight: 1.45 }}>{sub}</div>}
+    </div>
+  );
+}
+
+// ─────────── Bottom sheet ───────────
+function Sheet({ open, onClose, children, tone = 'dark' }) {
+  const [closing, setClosing] = useStateC(false);
+  const close = () => { setClosing(true); setTimeout(() => { setClosing(false); onClose(); }, 180); };
+  useEffectC(() => { setClosing(false); }, [open]);
+  if (!open) return null;
+  const bg = tone === 'rescue'
+    ? 'linear-gradient(180deg, rgba(40,18,14,0.94), rgba(20,12,10,0.97))'
+    : 'linear-gradient(180deg, rgba(30,32,36,0.94), rgba(14,16,18,0.97))';
+  const line = tone === 'rescue' ? '1px solid rgba(220,80,60,0.4)' : '1px solid var(--bwza-glass-line-up)';
+  return (
+    <div style={{
+      position: 'absolute', inset: 0, zIndex: 80,
+      background: 'rgba(0,0,0,0.55)',
+      backdropFilter: 'blur(8px)',
+      WebkitBackdropFilter: 'blur(8px)',
+      display: 'flex', alignItems: 'flex-end',
+      animation: 'fadein .2s ease',
+      opacity: closing ? 0 : 1, transition: 'opacity .18s ease',
+    }} onClick={close}>
+      <div onClick={(e) => e.stopPropagation()} style={{
+        margin: 12, marginBottom: 14, width: 'calc(100% - 24px)',
+        borderRadius: 24, padding: '14px 18px 18px',
+        background: bg, border: line,
+        backdropFilter: 'var(--bwza-blur-sheet)',
+        WebkitBackdropFilter: 'var(--bwza-blur-sheet)',
+        boxShadow: '0 -20px 60px rgba(0,0,0,0.55)',
+        transform: closing ? 'translateY(20px)' : 'translateY(0)',
+        transition: 'transform .18s ease',
+        maxHeight: '85%', overflowY: 'auto',
+      }}>
+        <div style={{ width: 36, height: 4, background: 'rgba(255,255,255,0.3)', borderRadius: 999, margin: '0 auto 12px' }} />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ─────────── Bar backdrop ───────────
+function BarBackdrop() {
+  return (
+    <div style={{
+      position: 'absolute', inset: 0,
+      background: 'url(assets/bar-bg.png) center / cover no-repeat, var(--bwza-bg)',
+      overflow: 'hidden',
+    }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        background: 'linear-gradient(180deg, rgba(10,12,14,0.78) 0%, rgba(10,12,14,0.55) 30%, rgba(10,12,14,0.7) 70%, rgba(10,12,14,0.72) 100%)',
+        pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', inset: 0,
+        background: 'radial-gradient(120% 60% at 50% 100%, transparent 30%, rgba(0,0,0,0.55) 90%)',
+        pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', top: -30, left: -40, width: 220, height: 220, borderRadius: 999,
+        background: 'radial-gradient(circle, rgba(255,180,90,0.20), transparent 60%)',
+        pointerEvents: 'none',
+      }} />
+    </div>
+  );
+}
+
+// ─────────── Tabular money — big hero display ───────────
+function MoneyBig({ value, size = 60, neg = null, accent = false }) {
+  const isNeg = neg !== null ? neg : value < 0;
+  const v = fmt(value);
+  const [whole, decimal] = v.split(',');
+  return (
+    <span className="bwza-num" style={{
+      fontFamily: 'var(--bwza-font-display)',
+      fontWeight: 800, letterSpacing: -0.05 + 'em',
+      lineHeight: 1, display: 'inline-flex', alignItems: 'baseline',
+      color: isNeg ? 'var(--bwza-rescue-soft)' : (accent ? '#fff' : 'var(--bwza-ink)'),
+    }}>
+      {isNeg && <span style={{ fontSize: size, marginRight: 2 }}>−</span>}
+      <span style={{ fontSize: size }}>{whole}</span>
+      <span style={{ fontSize: size * 0.55, fontWeight: 700 }}>,{decimal}</span>
+      <span style={{ fontSize: size * 0.42, marginLeft: 6, fontWeight: 700, opacity: 0.78 }}>€</span>
+    </span>
+  );
+}
+
+// Inline money (small, tabular)
+function Money({ value, size = 'md', forceSign = false, mute = false }) {
+  const sizes = { sm: 13, md: 15, lg: 18 };
+  const fs = sizes[size] || sizes.md;
+  const neg = value < 0;
+  const txt = forceSign ? fmtSigned(value) : fmtBal(value);
+  return (
+    <span className="bwza-num" style={{
+      fontFamily: 'var(--bwza-font-display)', fontWeight: 700, fontSize: fs,
+      letterSpacing: -0.02 + 'em',
+      color: neg ? 'var(--bwza-rescue-soft)' : (mute ? 'var(--bwza-ink-dim)' : 'var(--bwza-ink)'),
+    }}>{txt} €</span>
+  );
+}
+
+// ─────────── Confirm dialog ───────────
+function ConfirmDialog({ open, title, body, onConfirm, onCancel, danger, confirmLabel = 'Bestätigen' }) {
+  return (
+    <Sheet open={open} onClose={onCancel} tone={danger ? 'rescue' : 'dark'}>
+      <div style={{ textAlign: 'center', padding: '4px 4px 8px' }}>
+        <div style={{
+          fontFamily: 'var(--bwza-font-display)', fontSize: 20, fontWeight: 800,
+          color: 'var(--bwza-ink)', letterSpacing: -0.3,
+        }}>{title}</div>
+        {body && (
+          <div style={{ marginTop: 8, fontSize: 13, color: 'var(--bwza-ink-dim)', lineHeight: 1.45 }}>
+            {body}
+          </div>
+        )}
+      </div>
+      <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+        <GlassButton full variant="ghost" onClick={onCancel}>Abbrechen</GlassButton>
+        <GlassButton full variant={danger ? 'danger' : 'primary'} onClick={onConfirm}>
+          {confirmLabel}
+        </GlassButton>
+      </div>
+    </Sheet>
+  );
+}
+
+// Export
+Object.assign(window, {
+  BergMark, Glass, ShineEdge, Avatar,
+  GlassButton, GlassInput, MoneyInput,
+  RoleSwitcher, TopBar, PageHeader, BottomNav, NAV_ICONS,
+  StatCard, Flash, EmptyState, Sheet, ConfirmDialog,
+  BarBackdrop, MoneyBig, Money,
+});
+
+// screens-member.jsx — Mitglied-Ansicht (4 Tabs)
+
+const { useState: useStateM, useMemo: useMemoM, useEffect: useEffectM } = React;
+
+// ─────────── Helpers (member-side) ───────────
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 11) return 'Guten Morgen';
+  if (h < 17) return 'Servus';
+  if (h < 22) return 'Schönen Abend';
+  return 'Späte Stunde';
+}
+
+const HOUR = 3600 * 1000;
+const DAY = 24 * HOUR;
+const STORNO_WINDOW = 5 * 60 * 1000; // 5 minutes
+
+// ─────────── 1. Theke (dashboard) ───────────
+function ThekeScreen({ me, balance, onBook }) {
+  const neg = balance < 0;
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px', display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: 0 }}>
+        <div style={{ marginBottom: 6, fontSize: 13, color: 'var(--bwza-ink-mute)' }}>
+          {greeting()},
+        </div>
+        <div style={{
+          fontFamily: 'var(--bwza-font-display)', fontSize: 22, fontWeight: 700,
+          color: 'var(--bwza-ink)', letterSpacing: -0.3, marginBottom: 24,
+        }}>
+          {me.first}, du bist drin.
+        </div>
+
+        <Glass tone={neg ? 'rescue' : 'amber'} style={{
+          borderRadius: 26, padding: '28px 22px 24px', position: 'relative', overflow: 'hidden',
+        }}>
+          <ShineEdge radius={26} />
+          <div style={{
+            position: 'absolute', right: -60, top: -60, width: 220, height: 220, borderRadius: 999,
+            background: neg
+              ? 'radial-gradient(circle, rgba(220,80,60,0.35), transparent 65%)'
+              : 'radial-gradient(circle, rgba(255,180,90,0.45), transparent 65%)',
+            filter: 'blur(8px)', pointerEvents: 'none',
+          }} />
+          <div className="bwza-eyebrow" style={{
+            position: 'relative',
+            color: neg ? '#ffb0a0' : 'rgba(255,255,255,0.85)',
+          }}>
+            {neg ? 'Im Minus' : 'Dein Guthaben'}
+          </div>
+          <div style={{ marginTop: 8, position: 'relative', display: 'flex', justifyContent: 'flex-start' }}>
+            <MoneyBig value={balance} size={60} accent />
+          </div>
+        </Glass>
+
+        <div style={{ marginTop: 18 }}>
+          <GlassButton full size="lg" onClick={onBook} icon={
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M8 3h8l-1 5a4 4 0 11-6 0z"/><path d="M10 13v7M14 13v7M9 20h6"/>
+            </svg>
+          }>Getränk buchen</GlassButton>
+        </div>
+
+        <div style={{
+          marginTop: 14, fontSize: 11.5, color: 'var(--bwza-ink-mute)', textAlign: 'center',
+          fontFamily: 'var(--bwza-font-ui)',
+        }}>
+          Stand: {new Date().toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })} · {new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────── 2. Buchen ───────────
+function BuchenScreen({ me, balance, state, lastBookingId, onBookDrink, onStorno }) {
+  const [pending, setPending] = useStateM(null); // { drink }
+  const drinksByCat = useMemoM(() => {
+    const active = state.drinks.filter(d => d.active);
+    const out = {};
+    CATEGORIES.forEach(c => { out[c.id] = active.filter(d => d.category === c.id); });
+    return out;
+  }, [state.drinks]);
+
+  const lastBooking = useMemoM(() => {
+    if (!lastBookingId) return null;
+    const tx = state.memberTxs.find(t => t.id === lastBookingId);
+    if (!tx) return null;
+    const drink = state.drinks.find(d => d.id === tx.drinkId);
+    return { tx, drink };
+  }, [lastBookingId, state.memberTxs, state.drinks]);
+
+  const [, force] = useStateM(0);
+  useEffectM(() => {
+    if (!lastBooking) return;
+    const id = setInterval(() => force(n => n + 1), 1000);
+    return () => clearInterval(id);
+  }, [lastBooking]);
+
+  const stornoLeft = lastBooking ? STORNO_WINDOW - (Date.now() - lastBooking.tx.ts) : 0;
+  const canStorno = lastBooking && stornoLeft > 0;
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader
+        title="An der Theke."
+        subtitle="Tippe dein Getränk — wird sofort von deinem Guthaben abgezogen."
+      />
+
+      {/* Balance strip */}
+      <Glass tone="raise" style={{ borderRadius: 14, padding: '9px 14px', marginBottom: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="bwza-eyebrow">Guthaben</div>
+        <Money value={balance} size="md" />
+      </Glass>
+
+      {/* Storno strip — last 5 min */}
+      {canStorno && (
+        <Glass tone="raise" style={{
+          borderRadius: 14, padding: '10px 12px', marginBottom: 12,
+          display: 'flex', alignItems: 'center', gap: 10,
+          borderColor: 'rgba(244,181,106,0.35)',
+        }}>
+          <span style={{ fontSize: 20 }}>{lastBooking.drink?.emoji || '🥤'}</span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--bwza-ink)' }}>
+              {lastBooking.drink?.name || 'Getränk'} gebucht
+            </div>
+            <div style={{ fontSize: 10.5, color: 'var(--bwza-ink-mute)' }}>
+              Stornofenster: {Math.ceil(stornoLeft / 60000)} Min. übrig
+            </div>
+          </div>
+          <button onClick={() => onStorno(lastBooking.tx.id)} style={{
+            all: 'unset', cursor: 'pointer',
+            padding: '6px 12px', borderRadius: 999,
+            background: 'rgba(220,80,60,0.18)', color: '#ffb0a0',
+            border: '1px solid rgba(220,80,60,0.4)',
+            fontFamily: 'var(--bwza-font-display)', fontSize: 11, fontWeight: 700,
+            letterSpacing: 0.4, textTransform: 'uppercase',
+          }}>Rückgängig</button>
+        </Glass>
+      )}
+
+      {/* Categories */}
+      {CATEGORIES.map(cat => {
+        const list = drinksByCat[cat.id];
+        if (!list || list.length === 0) return null;
+        return (
+          <div key={cat.id} style={{ marginBottom: 18 }}>
+            <div className="bwza-eyebrow" style={{ marginBottom: 8, paddingLeft: 2 }}>{cat.label}</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 9 }}>
+              {list.map(d => (
+                <DrinkCard key={d.id} drink={d} onTap={() => setPending(d)} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+
+      {pending && (
+        <DrinkConfirmSheet
+          drink={pending}
+          balance={balance}
+          onConfirm={() => { onBookDrink(pending.id); setPending(null); }}
+          onCancel={() => setPending(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+function DrinkCard({ drink, onTap }) {
+  const [pressed, setPressed] = useStateM(false);
+  return (
+    <button
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={() => setPressed(false)}
+      onPointerLeave={() => setPressed(false)}
+      onClick={onTap}
+      style={{
+        all: 'unset', cursor: 'pointer',
+        position: 'relative', overflow: 'hidden',
+        padding: '14px 14px 12px', borderRadius: 18,
+        background: 'rgba(255,255,255,0.04)',
+        border: '1px solid var(--bwza-glass-line)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 18px rgba(0,0,0,0.3)',
+        transform: pressed ? 'scale(0.97)' : 'scale(1)',
+        transition: 'transform .12s ease, background .15s ease',
+      }}
+    >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div style={{ fontSize: 26, lineHeight: 1 }}>{drink.emoji}</div>
+        <div className="bwza-num" style={{
+          padding: '3px 8px', borderRadius: 999,
+          fontFamily: 'var(--bwza-font-display)', fontSize: 10.5, fontWeight: 800, letterSpacing: 0.2,
+          background: 'rgba(217,138,74,0.18)', color: '#f4b56a',
+          border: '1px solid rgba(217,138,74,0.3)',
+        }}>{fmt(drink.price)} €</div>
+      </div>
+      <div style={{
+        marginTop: 12,
+        fontFamily: 'var(--bwza-font-display)', fontSize: 14.5, fontWeight: 700,
+        color: 'var(--bwza-ink)', letterSpacing: -0.1, lineHeight: 1.2,
+      }}>{drink.name}</div>
+    </button>
+  );
+}
+
+function DrinkConfirmSheet({ drink, balance, onConfirm, onCancel }) {
+  const after = balance - drink.price;
+  const goesNegative = after < 0;
+  return (
+    <Sheet open onClose={onCancel} tone={goesNegative ? 'rescue' : 'dark'}>
+      <div style={{ textAlign: 'center' }}>
+        {goesNegative && (
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            padding: '4px 10px', borderRadius: 999, marginBottom: 10,
+            background: 'rgba(220,80,60,0.18)', border: '1px solid rgba(220,80,60,0.4)',
+            fontFamily: 'var(--bwza-font-display)', fontSize: 10.5, fontWeight: 800,
+            letterSpacing: 0.5, color: '#ffb0a0', textTransform: 'uppercase',
+          }}>Achtung · Minus</div>
+        )}
+        <div style={{ fontSize: 48, lineHeight: 1 }}>{drink.emoji}</div>
+        <div style={{
+          marginTop: 6,
+          fontFamily: 'var(--bwza-font-display)', fontSize: 22, fontWeight: 800,
+          color: 'var(--bwza-ink)', letterSpacing: -0.4,
+        }}>{drink.name}</div>
+        <div style={{ fontSize: 12, color: 'var(--bwza-ink-mute)', textTransform: 'capitalize' }}>{drink.category}</div>
+
+        <div style={{
+          margin: '16px auto 12px', padding: '10px 16px',
+          display: 'inline-flex', alignItems: 'baseline', gap: 3,
+          background: 'rgba(0,0,0,0.4)', borderRadius: 12,
+          border: '1px solid var(--bwza-glass-line)',
+        }}>
+          <span className="bwza-num" style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 26, fontWeight: 800,
+            letterSpacing: -0.04 + 'em', color: 'var(--bwza-ink)',
+          }}>{fmt(drink.price)}</span>
+          <span style={{ fontFamily: 'var(--bwza-font-display)', fontSize: 16, fontWeight: 700, color: 'var(--bwza-ink-dim)' }}>€</span>
+        </div>
+
+        <div style={{
+          padding: '10px 12px', margin: '0 4px 14px', borderRadius: 12,
+          background: goesNegative ? 'rgba(220,80,60,0.10)' : 'rgba(255,255,255,0.03)',
+          border: '1px solid ' + (goesNegative ? 'rgba(220,80,60,0.25)' : 'var(--bwza-glass-line)'),
+          fontSize: 12, color: goesNegative ? '#ffd2c4' : 'var(--bwza-ink-dim)', lineHeight: 1.45,
+        }}>
+          {goesNegative ? (
+            <>Du gehst auf <strong style={{ color: '#ff8b6e', fontFamily: 'var(--bwza-font-display)' }}>{fmtBal(after)} €</strong>. Trotzdem buchen?</>
+          ) : (
+            <>Neues Guthaben: <strong style={{ color: 'var(--bwza-ink)', fontFamily: 'var(--bwza-font-display)' }}>{fmt(after)} €</strong></>
+          )}
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8 }}>
+        <GlassButton full variant="ghost" onClick={onCancel}>Abbrechen</GlassButton>
+        <GlassButton full variant={goesNegative ? 'danger' : 'primary'} onClick={onConfirm}>
+          {goesNegative ? 'Trotzdem buchen' : 'Anschreiben lassen'}
+        </GlassButton>
+      </div>
+    </Sheet>
+  );
+}
+
+// ─────────── 3. Aufladen ───────────
+function AufladenScreen({ me, balance, onPaypalRequest }) {
+  const [customAmount, setCustomAmount] = useStateM('');
+  const [paypalSheet, setPaypalSheet] = useStateM(null); // amount
+
+  const triggerPayPal = (amount) => {
+    setPaypalSheet(amount);
+  };
+  const confirmPayPal = () => {
+    onPaypalRequest(paypalSheet);
+    setPaypalSheet(null);
+  };
+
+  const customNum = Number(String(customAmount).replace(',','.')) || 0;
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader
+        title="Guthaben aufladen."
+        subtitle="PayPal direkt online · Bargeld beim Verwalter."
+      />
+
+      {/* Current balance hint */}
+      <Glass tone="raise" style={{
+        borderRadius: 14, padding: '10px 14px', marginBottom: 18,
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+      }}>
+        <div className="bwza-eyebrow">Aktuelles Guthaben</div>
+        <Money value={balance} size="md" />
+      </Glass>
+
+      {/* PayPal section */}
+      <div className="bwza-eyebrow" style={{ marginBottom: 10, paddingLeft: 2 }}>
+        PayPal · sofort online
+      </div>
+      <Glass style={{ borderRadius: 18, padding: '14px 14px 12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8 }}>
+          {[5, 10, 20, 50].map(a => (
+            <button key={a} onClick={() => triggerPayPal(a)} style={{
+              all: 'unset', cursor: 'pointer', textAlign: 'center',
+              padding: '14px 0', borderRadius: 12,
+              background: 'rgba(255,255,255,0.05)',
+              border: '1px solid var(--bwza-glass-line-up)',
+              transition: 'all .15s ease',
+            }}>
+              <span className="bwza-num" style={{
+                fontFamily: 'var(--bwza-font-display)', fontSize: 22, fontWeight: 800,
+                color: 'var(--bwza-ink)', letterSpacing: -0.05 + 'em',
+              }}>{a}</span>
+              <span style={{ fontFamily: 'var(--bwza-font-display)', fontSize: 13, fontWeight: 700, color: 'var(--bwza-ink-mute)', marginLeft: 1 }}>€</span>
+            </button>
+          ))}
+        </div>
+        <div style={{ marginTop: 10, display: 'flex', gap: 8, alignItems: 'flex-end' }}>
+          <div style={{ flex: 1 }}>
+            <MoneyInput
+              label="Anderer Betrag"
+              value={customAmount}
+              onChange={e => setCustomAmount(e.target.value)}
+              placeholder="z. B. 15"
+            />
+          </div>
+          <GlassButton
+            size="lg"
+            disabled={customNum <= 0}
+            onClick={() => triggerPayPal(customNum)}
+          >
+            PayPal
+          </GlassButton>
+        </div>
+        <div style={{
+          marginTop: 12, padding: '8px 10px', borderRadius: 10,
+          background: 'rgba(72, 130, 200, 0.10)', border: '1px solid rgba(72, 130, 200, 0.25)',
+          display: 'flex', gap: 8, alignItems: 'flex-start',
+        }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ab0e6" strokeWidth="2" style={{ flex: '0 0 14px', marginTop: 2 }}>
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/>
+          </svg>
+          <div style={{ fontSize: 11.5, color: '#b5d4f0', lineHeight: 1.45 }}>
+            In der echten App öffnet sich PayPal mit dem Betrag. Sobald der Verwalter den Eingang bestätigt, wird dein Guthaben aktualisiert.
+          </div>
+        </div>
+      </Glass>
+
+      {/* Cash section */}
+      <div className="bwza-eyebrow" style={{ marginTop: 22, marginBottom: 10, paddingLeft: 2 }}>
+        Bargeld · beim Verwalter
+      </div>
+      <Glass style={{ borderRadius: 18, padding: '16px 16px', display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+        <div style={{
+          width: 40, height: 40, borderRadius: 12, flex: '0 0 40px',
+          background: 'rgba(120,160,90,0.18)', border: '1px solid rgba(120,160,90,0.35)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22,
+        }}>💶</div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 14, fontWeight: 700,
+            color: 'var(--bwza-ink)',
+          }}>Du willst bar aufladen?</div>
+          <div style={{ marginTop: 4, fontSize: 12.5, color: 'var(--bwza-ink-dim)', lineHeight: 1.45 }}>
+            Sprich deinen Getränkeverwalter direkt an — er trägt die Aufladung dann hier ein.
+          </div>
+        </div>
+      </Glass>
+
+      {/* PayPal simulation sheet */}
+      {paypalSheet !== null && (
+        <Sheet open onClose={() => setPaypalSheet(null)}>
+          <div style={{ textAlign: 'center', padding: '4px 4px 8px' }}>
+            <div style={{
+              width: 56, height: 56, borderRadius: 16, margin: '0 auto 12px',
+              background: 'rgba(72, 130, 200, 0.18)', border: '1px solid rgba(72, 130, 200, 0.4)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28,
+            }}>🅿️</div>
+            <div style={{
+              fontFamily: 'var(--bwza-font-display)', fontSize: 20, fontWeight: 800,
+              color: 'var(--bwza-ink)', letterSpacing: -0.3,
+            }}>PayPal öffnen</div>
+            <div style={{ marginTop: 6, fontSize: 13, color: 'var(--bwza-ink-dim)', lineHeight: 1.45, maxWidth: 280, margin: '6px auto 0' }}>
+              In der echten App öffnet sich jetzt PayPal mit <strong style={{ color: 'var(--bwza-ink)' }}>{fmt(paypalSheet)} €</strong>. Deine Anfrage wird dem Verwalter angezeigt.
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+            <GlassButton full variant="ghost" onClick={() => setPaypalSheet(null)}>Abbrechen</GlassButton>
+            <GlassButton full onClick={confirmPayPal}>Anfrage stellen</GlassButton>
+          </div>
+        </Sheet>
+      )}
+    </div>
+  );
+}
+
+// ─────────── 4. Verlauf (Trinkjournal) ───────────
+function VerlaufScreen({ me, state }) {
+  const myTxs = useMemoM(() => state.memberTxs.filter(t => t.memberId === me.id), [state.memberTxs, me.id]);
+
+  // Stats
+  const now = new Date();
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const weekStart = (() => {
+    const d = new Date(now); d.setHours(0,0,0,0);
+    const dow = (d.getDay() + 6) % 7; // Monday = 0
+    d.setDate(d.getDate() - dow);
+    return d.getTime();
+  })();
+
+  const monthCount = myTxs.filter(t => t.type === 'drink' && t.ts >= monthStart).length;
+  const weekCount = myTxs.filter(t => t.type === 'drink' && t.ts >= weekStart).length;
+
+  // 30-day chart
+  const days = useMemoM(() => {
+    const arr = [];
+    const today = new Date(); today.setHours(0,0,0,0);
+    const byDay = {};
+    myTxs.filter(t => t.type === 'drink').forEach(t => {
+      const d = new Date(t.ts); d.setHours(0,0,0,0);
+      const k = d.getTime();
+      byDay[k] = (byDay[k] || 0) + 1;
+    });
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date(today); d.setDate(d.getDate() - i);
+      const day = d.getDay(); // 0=So, 6=Sa
+      const isWeekend = day === 0 || day === 6;
+      arr.push({ d, count: byDay[d.getTime()] || 0, isWeekend });
+    }
+    return arr;
+  }, [myTxs]);
+
+  const maxCount = Math.max(1, ...days.map(d => d.count));
+
+  // Streak (consecutive days with bookings, ending today or yesterday)
+  const streak = useMemoM(() => {
+    const set = new Set(days.filter(d => d.count > 0).map(d => d.d.getTime()));
+    let s = 0;
+    const today = new Date(); today.setHours(0,0,0,0);
+    for (let i = 0; i < 30; i++) {
+      const d = new Date(today); d.setDate(d.getDate() - i);
+      if (set.has(d.getTime())) s++;
+      else if (i > 0) break;
+    }
+    return s;
+  }, [days]);
+
+  // Längste Pause (max consecutive zero days in last 30)
+  const longestBreak = useMemoM(() => {
+    let max = 0, cur = 0;
+    days.forEach(d => { if (d.count === 0) { cur++; max = Math.max(max, cur); } else cur = 0; });
+    return max;
+  }, [days]);
+
+  // Achievements
+  const totalDrinks = myTxs.filter(t => t.type === 'drink').length;
+  const totalTopups = myTxs.filter(t => t.type === 'topup-cash' || t.type === 'topup-paypal').reduce((s, t) => s + t.amount, 0);
+  const dayMax = Math.max(0, ...Object.values(days.reduce((acc, d) => ({ ...acc, [d.d.getTime()]: d.count }), {})));
+  const dryWeek = days.slice(-7).every(d => d.count === 0);
+
+  const achievements = [
+    { id: 'first', glyph: '🏔️', label: 'Erstbesteigung', sub: 'erstes Getränk', earned: totalDrinks >= 1 },
+    { id: 'dry',   glyph: '🌧️', label: 'Trockenwoche',  sub: '7 Tage Pause', earned: dryWeek },
+    { id: 'hutte', glyph: '⛺', label: 'Hüttenabend',    sub: '3 an einem Tag', earned: dayMax >= 3 },
+    { id: 'pack',  glyph: '🎒', label: 'Tourenrucksack', sub: '20 in einem Monat', earned: monthCount >= 20 },
+    { id: 'hamster', glyph: '🪙', label: 'Hamster',      sub: '>50 € aufgeladen', earned: totalTopups > 50 },
+    { id: 'stamm', glyph: '🎖️', label: 'Stammgast',     sub: '100 Buchungen', earned: totalDrinks >= 100 },
+    { id: 'seil',  glyph: '🧗', label: 'Seilschaft',    sub: 'kommt bald', earned: false, future: true },
+  ];
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader title="Trinkjournal." />
+
+      {/* Hero */}
+      <Glass tone="amber" style={{
+        borderRadius: 24, padding: '18px 20px 16px', position: 'relative', overflow: 'hidden',
+        textAlign: 'center',
+      }}>
+        <ShineEdge radius={24} />
+        <div style={{
+          position: 'absolute', inset: 0, pointerEvents: 'none',
+          background: 'radial-gradient(70% 80% at 50% 100%, rgba(255,180,90,0.4), transparent 70%)',
+        }} />
+        <div className="bwza-eyebrow" style={{ position: 'relative', color: 'rgba(255,255,255,0.85)' }}>
+          Diesen Monat
+        </div>
+        <div style={{ marginTop: 6, position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 8 }}>
+          <span className="bwza-num" style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 64, fontWeight: 800,
+            color: '#fff', letterSpacing: -0.05 + 'em', lineHeight: 1,
+            textShadow: '0 4px 30px rgba(217,138,74,0.4)',
+          }}>{monthCount}</span>
+          <span style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 700,
+            color: 'rgba(255,255,255,0.85)',
+          }}>Getränke</span>
+        </div>
+      </Glass>
+
+      {/* Stat strip */}
+      <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+        <StatCard eyebrow="Diese Woche" value={weekCount} sub={weekCount === 1 ? 'Getränk' : 'Getr.'} />
+        <StatCard eyebrow="Streak" value={streak} sub={streak === 1 ? 'Tag' : 'Tage'} />
+        <StatCard eyebrow="Längste Pause" value={longestBreak} sub={longestBreak === 1 ? 'Tag' : 'Tage'} />
+      </div>
+
+      {/* 30-day bar chart */}
+      <div style={{ marginTop: 16 }}>
+        <div className="bwza-eyebrow" style={{ marginBottom: 8, paddingLeft: 2 }}>Letzte 30 Tage</div>
+        <Glass style={{ borderRadius: 18, padding: '14px 12px 10px' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 76 }}>
+            {days.map((d, i) => {
+              const h = Math.max(2, (d.count / maxCount) * 70);
+              return (
+                <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+                  <div title={d.d.toLocaleDateString('de-DE') + ': ' + d.count}
+                    style={{
+                      height: h,
+                      borderRadius: 3,
+                      background: d.count > 0
+                        ? (d.isWeekend
+                            ? 'linear-gradient(180deg, oklch(58% 0.18 50), oklch(40% 0.16 50))'
+                            : 'linear-gradient(180deg, oklch(85% 0.16 70), oklch(60% 0.16 60))')
+                        : 'rgba(255,255,255,0.06)',
+                      boxShadow: d.count > 0 ? '0 0 6px rgba(217,138,74,0.25)' : 'none',
+                    }} />
+                </div>
+              );
+            })}
+          </div>
+          <div style={{
+            display: 'flex', justifyContent: 'space-between',
+            marginTop: 7, fontSize: 9, color: 'var(--bwza-ink-mute)',
+            fontFamily: 'var(--bwza-font-display)', fontWeight: 700, letterSpacing: 0.3, textTransform: 'uppercase',
+          }}>
+            <span>vor 30 T</span>
+            <span style={{ display: 'flex', gap: 10 }}>
+              <span><span style={{ display: 'inline-block', width: 8, height: 8, background: 'oklch(75% 0.16 65)', marginRight: 4, borderRadius: 2 }} />Wochentag</span>
+              <span><span style={{ display: 'inline-block', width: 8, height: 8, background: 'oklch(48% 0.17 50)', marginRight: 4, borderRadius: 2 }} />Wochenende</span>
+            </span>
+            <span>Heute</span>
+          </div>
+        </Glass>
+      </div>
+
+      {/* Achievements */}
+      <div style={{ marginTop: 18 }}>
+        <div className="bwza-eyebrow" style={{ marginBottom: 8, paddingLeft: 2 }}>Auszeichnungen</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 7 }}>
+          {achievements.map(a => (
+            <div key={a.id} style={{
+              padding: '11px 4px 9px', borderRadius: 14, textAlign: 'center',
+              background: a.earned ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)',
+              border: a.earned ? '1px solid rgba(244,181,106,0.3)' : '1px dashed var(--bwza-glass-line)',
+              opacity: a.earned ? 1 : 0.4,
+              boxShadow: a.earned ? '0 0 14px rgba(217,138,74,0.12)' : 'none',
+            }}>
+              <div style={{ fontSize: 22, lineHeight: 1, filter: a.earned ? 'none' : 'grayscale(1)' }}>{a.glyph}</div>
+              <div style={{
+                marginTop: 5,
+                fontFamily: 'var(--bwza-font-display)', fontSize: 9, fontWeight: 700, letterSpacing: 0.2,
+                color: 'var(--bwza-ink)', lineHeight: 1.15,
+              }}>{a.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Transaction list */}
+      <div style={{ marginTop: 18 }}>
+        <div className="bwza-eyebrow" style={{ marginBottom: 8, paddingLeft: 2 }}>Bewegungen</div>
+        {myTxs.length === 0 ? (
+          <Glass style={{ borderRadius: 18, padding: 0 }}>
+            <EmptyState title="Noch nichts gebucht." sub="Wenn du etwas trinkst oder auflädst, taucht's hier auf." />
+          </Glass>
+        ) : (
+          <Glass style={{ borderRadius: 18, padding: 4 }}>
+            {myTxs.slice(0, 30).map((t, i) => (
+              <TxRow key={t.id} tx={t} state={state} last={i === Math.min(29, myTxs.length - 1)} />
+            ))}
+          </Glass>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TxRow({ tx, state, last }) {
+  const drink = tx.drinkId ? state.drinks.find(d => d.id === tx.drinkId) : null;
+  let glyph = '◦';
+  let label = tx.note || tx.type;
+  let kind = 'neutral';
+
+  if (tx.type === 'drink') { glyph = drink?.emoji || '🥃'; label = drink?.name || 'Getränk'; kind = 'spend'; }
+  else if (tx.type === 'topup-cash') { glyph = '💶'; label = 'Bar-Aufladung'; kind = 'topup'; }
+  else if (tx.type === 'topup-paypal') { glyph = '🅿️'; label = 'PayPal-Aufladung'; kind = 'topup'; }
+  else if (tx.type === 'correction') { glyph = '≈'; label = tx.note || 'Korrektur'; kind = tx.amount >= 0 ? 'topup' : 'spend'; }
+  else if (tx.type === 'storno') { glyph = '↺'; label = (tx.note || 'Storno') + (drink ? ' · ' + drink.name : ''); kind = tx.amount >= 0 ? 'topup' : 'spend'; }
+
+  const date = new Date(tx.ts).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  const time = new Date(tx.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', gap: 10,
+      padding: '10px 10px',
+      borderBottom: last ? 'none' : '1px solid rgba(255,255,255,0.06)',
+    }}>
+      <div style={{
+        width: 32, height: 32, borderRadius: 10, flex: '0 0 32px',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: kind === 'topup' ? 'rgba(120,180,90,0.18)' : 'rgba(255,255,255,0.05)',
+        border: kind === 'topup' ? '1px solid rgba(120,180,90,0.35)' : '1px solid var(--bwza-glass-line)',
+        fontSize: 14,
+      }}>{glyph}</div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--bwza-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</div>
+        <div style={{ fontSize: 10, color: 'var(--bwza-ink-mute)', fontFamily: 'var(--bwza-font-display)', letterSpacing: 0.3, fontWeight: 600 }}>{date} · {time}</div>
+      </div>
+      <Money value={tx.amount} size="sm" forceSign />
+    </div>
+  );
+}
+
+Object.assign(window, {
+  ThekeScreen, BuchenScreen, AufladenScreen, VerlaufScreen,
+});
+
+// screens-admin.jsx — Verwalter-Ansicht (5 Tabs)
+
+const { useState: useStateAd, useMemo: useMemoAd } = React;
+
+function relTime(ts) {
+  const diff = (Date.now() - ts) / 1000;
+  if (diff < 60) return 'gerade';
+  if (diff < 3600) return Math.floor(diff/60) + ' Min.';
+  if (diff < 86400) return 'vor ' + Math.floor(diff/3600) + ' h';
+  return 'vor ' + Math.floor(diff/86400) + ' T';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 1. MITGLIEDER (Liste + Detail)
+// ═══════════════════════════════════════════════════════════════
+
+function AdminMembersScreen({ state, onSelectMember }) {
+  const [q, setQ] = useStateAd('');
+  const rows = useMemoAd(() => {
+    return state.members
+      .map(m => ({ ...m, balance: computeMemberBalance(state, m.id) }))
+      .filter(m => m.first.toLowerCase().includes(q.toLowerCase()) || (m.last || '').toLowerCase().includes(q.toLowerCase()))
+      .sort((a, b) => a.first.localeCompare(b.first));
+  }, [state, q]);
+
+  const totalSum = useMemoAd(() => computeMemberSum(state), [state]);
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader
+        title="Mitglieder."
+        subtitle={`${state.members.length} Konten · Summe ${fmtBal(totalSum)} €`}
+      />
+
+      <GlassInput
+        value={q}
+        onChange={e => setQ(e.target.value)}
+        placeholder="Suchen…"
+        suffix={
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bwza-ink-mute)" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+        }
+      />
+
+      <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 5 }}>
+        {rows.map(m => (
+          <Glass key={m.id} onClick={() => onSelectMember(m.id)} style={{
+            borderRadius: 14, padding: '11px 12px', cursor: 'pointer',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+              <Avatar member={m} size={36} />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{
+                  fontFamily: 'var(--bwza-font-display)', fontSize: 14, fontWeight: 700,
+                  color: 'var(--bwza-ink)', letterSpacing: -0.1,
+                }}>{m.first}{m.last ? ' ' + m.last : ''}</div>
+                <div style={{ fontSize: 10.5, color: 'var(--bwza-ink-mute)', fontFamily: 'var(--bwza-font-display)', fontWeight: 600, letterSpacing: 0.3, textTransform: 'uppercase' }}>
+                  {m.isAdmin ? 'Verwalter' : 'Mitglied'}{m.invitePending ? ' · Einladung offen' : ''}
+                </div>
+              </div>
+              <Money value={m.balance} size="md" />
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--bwza-ink-mute)" strokeWidth="2.4"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </Glass>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AdminMemberDetail({ state, memberId, onBack, onTopupCash, onCorrect, onStorno }) {
+  const member = state.members.find(m => m.id === memberId);
+  const balance = useMemoAd(() => computeMemberBalance(state, memberId), [state, memberId]);
+  const myTxs = useMemoAd(() => state.memberTxs.filter(t => t.memberId === memberId), [state, memberId]);
+
+  const [sheet, setSheet] = useStateAd(null); // 'topup' | 'correct' | { type: 'storno', txId }
+  const [topupAmount, setTopupAmount] = useStateAd('');
+  const [topupNote, setTopupNote] = useStateAd('Bar aufgeladen');
+  const [correctAmount, setCorrectAmount] = useStateAd('');
+  const [correctNote, setCorrectNote] = useStateAd('');
+  const [stornoNote, setStornoNote] = useStateAd('');
+
+  const topupNum = Number(String(topupAmount).replace(',','.')) || 0;
+  const correctNum = Number(String(correctAmount).replace(',','.')) || 0;
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader
+        title={member.first + (member.last ? ' ' + member.last : '')}
+        subtitle={member.email}
+        onBack={onBack}
+      />
+
+      {/* Balance hero */}
+      <Glass tone={balance < 0 ? 'rescue' : 'amber'} style={{
+        borderRadius: 22, padding: '18px 20px', position: 'relative', overflow: 'hidden', textAlign: 'center',
+      }}>
+        <ShineEdge radius={22} />
+        <div className="bwza-eyebrow" style={{ color: 'rgba(255,255,255,0.85)' }}>Aktuelles Guthaben</div>
+        <div style={{ marginTop: 6, display: 'flex', justifyContent: 'center' }}>
+          <MoneyBig value={balance} size={46} accent />
+        </div>
+      </Glass>
+
+      {/* Actions */}
+      <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+        <GlassButton full variant="primary" size="md" onClick={() => { setTopupAmount(''); setTopupNote('Bar aufgeladen'); setSheet('topup'); }}>
+          Bar einzahlen
+        </GlassButton>
+        <GlassButton full variant="ghost" size="md" onClick={() => { setCorrectAmount(''); setCorrectNote(''); setSheet('correct'); }}>
+          Korrigieren
+        </GlassButton>
+      </div>
+
+      {/* Tx list */}
+      <div className="bwza-eyebrow" style={{ marginTop: 18, marginBottom: 8, paddingLeft: 2 }}>
+        Transaktions-Historie · {myTxs.length}
+      </div>
+
+      {myTxs.length === 0 ? (
+        <Glass style={{ borderRadius: 18, padding: 0 }}>
+          <EmptyState title="Noch nichts." sub="Sobald gebucht oder aufgeladen wird, taucht's hier auf." />
+        </Glass>
+      ) : (
+        <Glass style={{ borderRadius: 18, padding: 4 }}>
+          {myTxs.slice(0, 30).map((t, i) => (
+            <AdminTxRow
+              key={t.id} tx={t} state={state}
+              last={i === Math.min(29, myTxs.length - 1)}
+              onStorno={t.type !== 'storno' && !state.memberTxs.some(s => s.stornoOf === t.id) ? () => { setStornoNote(''); setSheet({ type: 'storno', txId: t.id }); } : null}
+            />
+          ))}
+        </Glass>
+      )}
+
+      {/* Topup sheet */}
+      <Sheet open={sheet === 'topup'} onClose={() => setSheet(null)}>
+        <div style={{ marginBottom: 12 }}>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.3,
+          }}>Bargeld einzahlen</div>
+          <div style={{ marginTop: 4, fontSize: 12, color: 'var(--bwza-ink-mute)' }}>
+            Erhöht Guthaben von {member.first} und Bar-Bestand der Kasse.
+          </div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <MoneyInput
+            label="Betrag"
+            value={topupAmount}
+            onChange={e => setTopupAmount(e.target.value)}
+            placeholder="z. B. 20"
+            autoFocus
+          />
+          <GlassInput
+            label="Notiz"
+            value={topupNote}
+            onChange={e => setTopupNote(e.target.value)}
+            placeholder="Bar aufgeladen"
+            hint="Pflichtfeld — z. B. 'Bar aufgeladen am Übungsabend'"
+          />
+        </div>
+        <div style={{ marginTop: 14, display: 'flex', gap: 8 }}>
+          <GlassButton full variant="ghost" onClick={() => setSheet(null)}>Abbrechen</GlassButton>
+          <GlassButton
+            full
+            disabled={topupNum <= 0 || !topupNote.trim()}
+            onClick={() => { onTopupCash(memberId, topupNum, topupNote.trim()); setSheet(null); }}
+          >
+            {topupNum > 0 ? fmt(topupNum) + ' € einzahlen' : 'Einzahlen'}
+          </GlassButton>
+        </div>
+      </Sheet>
+
+      {/* Correction sheet */}
+      <Sheet open={sheet === 'correct'} onClose={() => setSheet(null)}>
+        <div style={{ marginBottom: 12 }}>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.3,
+          }}>Guthaben korrigieren</div>
+          <div style={{ marginTop: 4, fontSize: 12, color: 'var(--bwza-ink-mute)' }}>
+            Betrag mit Vorzeichen (z. B. +5 oder −2,50). Kasse wird NICHT verändert.
+          </div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <MoneyInput
+            label="Betrag (signed)"
+            value={correctAmount}
+            onChange={e => setCorrectAmount(e.target.value)}
+            placeholder="+5  oder  -2,50"
+            signed
+            autoFocus
+          />
+          <div style={{ display: 'flex', gap: 6 }}>
+            {[-5, -1.5, +1.5, +5].map(v => (
+              <button key={v} onClick={() => setCorrectAmount(String(v).replace('.', ','))} style={{
+                all: 'unset', cursor: 'pointer', flex: 1, textAlign: 'center',
+                padding: '8px 0', borderRadius: 10,
+                fontFamily: 'var(--bwza-font-display)', fontSize: 13, fontWeight: 700,
+                color: v < 0 ? '#ff8b6e' : '#a8c98a',
+                background: 'rgba(255,255,255,0.04)', border: '1px solid var(--bwza-glass-line)',
+              }}>{v > 0 ? '+' : ''}{String(v).replace('.', ',')}</button>
+            ))}
+          </div>
+          <GlassInput
+            label="Warum?"
+            value={correctNote}
+            onChange={e => setCorrectNote(e.target.value)}
+            placeholder="z. B. Doppelbuchung gestern"
+            hint="Pflichtfeld — wird im Log gespeichert."
+          />
+          {correctNum !== 0 && (
+            <Glass tone="raise" style={{ borderRadius: 12, padding: '9px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className="bwza-eyebrow">Nach Korrektur</div>
+              <Money value={balance + correctNum} size="md" />
+            </Glass>
+          )}
+        </div>
+        <div style={{ marginTop: 14, display: 'flex', gap: 8 }}>
+          <GlassButton full variant="ghost" onClick={() => setSheet(null)}>Abbrechen</GlassButton>
+          <GlassButton
+            full
+            variant={correctNum < 0 ? 'danger' : 'primary'}
+            disabled={correctNum === 0 || !correctNote.trim()}
+            onClick={() => { onCorrect(memberId, correctNum, correctNote.trim()); setSheet(null); }}
+          >Speichern</GlassButton>
+        </div>
+      </Sheet>
+
+      {/* Storno sheet */}
+      <Sheet open={sheet && sheet.type === 'storno'} onClose={() => setSheet(null)} tone="rescue">
+        <div style={{ marginBottom: 12 }}>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.3,
+          }}>Transaktion stornieren</div>
+          <div style={{ marginTop: 4, fontSize: 12, color: 'var(--bwza-ink-dim)' }}>
+            Wird rückgängig gemacht. Bei Aufladungen wird auch die Kasse mit korrigiert.
+          </div>
+        </div>
+        <GlassInput
+          label="Warum stornieren?"
+          value={stornoNote}
+          onChange={e => setStornoNote(e.target.value)}
+          placeholder="z. B. Falsche Buchung"
+          hint="Pflichtfeld"
+        />
+        <div style={{ marginTop: 14, display: 'flex', gap: 8 }}>
+          <GlassButton full variant="ghost" onClick={() => setSheet(null)}>Abbrechen</GlassButton>
+          <GlassButton
+            full variant="danger"
+            disabled={!stornoNote.trim()}
+            onClick={() => { onStorno(sheet.txId, stornoNote.trim()); setSheet(null); }}
+          >Stornieren</GlassButton>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
+function AdminTxRow({ tx, state, last, onStorno }) {
+  const drink = tx.drinkId ? state.drinks.find(d => d.id === tx.drinkId) : null;
+  let glyph = '◦', label = tx.note || tx.type, kind = 'neutral';
+  if (tx.type === 'drink') { glyph = drink?.emoji || '🥃'; label = drink?.name || 'Getränk'; kind = 'spend'; }
+  else if (tx.type === 'topup-cash') { glyph = '💶'; label = 'Bar-Aufladung'; kind = 'topup'; }
+  else if (tx.type === 'topup-paypal') { glyph = '🅿️'; label = 'PayPal-Aufladung'; kind = 'topup'; }
+  else if (tx.type === 'correction') { glyph = '≈'; label = tx.note || 'Korrektur'; kind = tx.amount >= 0 ? 'topup' : 'spend'; }
+  else if (tx.type === 'storno') { glyph = '↺'; label = tx.note || 'Storno'; kind = tx.amount >= 0 ? 'topup' : 'spend'; }
+  const date = new Date(tx.ts).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  const time = new Date(tx.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', gap: 10,
+      padding: '10px 10px',
+      borderBottom: last ? 'none' : '1px solid rgba(255,255,255,0.06)',
+    }}>
+      <div style={{
+        width: 32, height: 32, borderRadius: 10, flex: '0 0 32px',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: kind === 'topup' ? 'rgba(120,180,90,0.18)' : 'rgba(255,255,255,0.05)',
+        border: kind === 'topup' ? '1px solid rgba(120,180,90,0.35)' : '1px solid var(--bwza-glass-line)',
+        fontSize: 14,
+      }}>{glyph}</div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--bwza-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</div>
+        <div style={{ fontSize: 10, color: 'var(--bwza-ink-mute)', fontFamily: 'var(--bwza-font-display)', letterSpacing: 0.3, fontWeight: 600 }}>{date} · {time}</div>
+      </div>
+      <Money value={tx.amount} size="sm" forceSign />
+      {onStorno && (
+        <button onClick={onStorno} style={{
+          all: 'unset', cursor: 'pointer', padding: 6, marginLeft: 2,
+          color: 'var(--bwza-ink-mute)',
+        }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M3 7l16 0M8 7V4h8v3M6 7l1 13a2 2 0 002 2h6a2 2 0 002-2l1-13"/>
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 2. EINLADEN
+// ═══════════════════════════════════════════════════════════════
+
+function AdminInviteScreen({ onInvite, flash }) {
+  const [first, setFirst] = useStateAd('');
+  const [last, setLast] = useStateAd('');
+  const [email, setEmail] = useStateAd('');
+  const [sheet, setSheet] = useStateAd(false);
+
+  const ready = first && last && email.includes('@');
+
+  const submit = () => {
+    setSheet(true);
+  };
+  const confirm = () => {
+    onInvite({ first, last, email });
+    setFirst(''); setLast(''); setEmail('');
+    setSheet(false);
+  };
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader
+        title="Mitglied einladen."
+        subtitle="Magic-Link per Email — Passwort wird beim ersten Login gesetzt."
+      />
+      <Glass style={{ borderRadius: 18, padding: '16px 14px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <div style={{ flex: 1 }}><GlassInput label="Vorname" value={first} onChange={e => setFirst(e.target.value)} placeholder="Anna" /></div>
+          <div style={{ flex: 1 }}><GlassInput label="Nachname" value={last} onChange={e => setLast(e.target.value)} placeholder="Schober" /></div>
+        </div>
+        <GlassInput label="E-Mail" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="vorname.nachname@bw-za.de" />
+      </Glass>
+
+      <div style={{ marginTop: 14 }}>
+        <GlassButton full size="lg" disabled={!ready} onClick={submit}>Einladen</GlassButton>
+      </div>
+
+      <Glass tone="raise" style={{ borderRadius: 14, padding: '11px 13px', marginTop: 14, display: 'flex', gap: 9, alignItems: 'flex-start' }}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ab0e6" strokeWidth="2" style={{ flex: '0 0 14px', marginTop: 2 }}>
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/>
+        </svg>
+        <div style={{ fontSize: 11.5, color: 'var(--bwza-ink-dim)', lineHeight: 1.45 }}>
+          In der echten App bekommt die Person eine Email mit einem Einladungslink, über den sie ihr Passwort setzt. Der Link ist 7 Tage gültig.
+        </div>
+      </Glass>
+
+      <Sheet open={sheet} onClose={() => setSheet(false)}>
+        <div style={{ textAlign: 'center', padding: '4px 4px 8px' }}>
+          <div style={{
+            width: 56, height: 56, borderRadius: 16, margin: '0 auto 12px',
+            background: 'rgba(72, 130, 200, 0.18)', border: '1px solid rgba(72, 130, 200, 0.4)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28,
+          }}>✉️</div>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.3,
+          }}>Einladung verschicken?</div>
+          <div style={{ marginTop: 6, fontSize: 13, color: 'var(--bwza-ink-dim)', lineHeight: 1.45 }}>
+            {first} {last} bekommt einen Magic-Link an <strong style={{ color: 'var(--bwza-ink)' }}>{email}</strong>.
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+          <GlassButton full variant="ghost" onClick={() => setSheet(false)}>Abbrechen</GlassButton>
+          <GlassButton full onClick={confirm}>Verschicken</GlassButton>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 3. DRINK-KATALOG
+// ═══════════════════════════════════════════════════════════════
+
+function AdminDrinksScreen({ state, onToggleActive, onAdd, onEdit }) {
+  const [sheet, setSheet] = useStateAd(null); // 'add' | { type: 'edit', drinkId }
+  const [form, setForm] = useStateAd({ name: '', price: '', emoji: '🥤', category: 'alkoholfrei' });
+
+  const openAdd = () => { setForm({ name: '', price: '', emoji: '🥤', category: 'alkoholfrei' }); setSheet('add'); };
+  const openEdit = (drink) => {
+    setForm({ name: drink.name, price: String(drink.price).replace('.',','), emoji: drink.emoji, category: drink.category });
+    setSheet({ type: 'edit', drinkId: drink.id });
+  };
+
+  const priceNum = Number(String(form.price).replace(',','.')) || 0;
+  const ready = form.name && priceNum > 0 && form.emoji;
+
+  const submit = () => {
+    if (sheet === 'add') onAdd({ name: form.name, price: priceNum, emoji: form.emoji, category: form.category });
+    else if (sheet && sheet.type === 'edit') onEdit(sheet.drinkId, { name: form.name, price: priceNum, emoji: form.emoji, category: form.category });
+    setSheet(null);
+  };
+
+  const grouped = useMemoAd(() => {
+    const out = {};
+    CATEGORIES.forEach(c => out[c.id] = state.drinks.filter(d => d.category === c.id));
+    return out;
+  }, [state.drinks]);
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader
+        title="Drink-Katalog."
+        subtitle={`${state.drinks.filter(d => d.active).length} aktiv · ${state.drinks.filter(d => !d.active).length} inaktiv`}
+        trailing={
+          <button onClick={openAdd} style={{
+            all: 'unset', cursor: 'pointer',
+            padding: '8px 12px', borderRadius: 12,
+            background: 'linear-gradient(180deg, oklch(85% 0.16 70), oklch(66% 0.17 55))',
+            color: '#1a0e02', fontFamily: 'var(--bwza-font-display)', fontWeight: 800, fontSize: 11.5,
+            letterSpacing: 0.4, textTransform: 'uppercase',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4), 0 4px 12px rgba(217,138,74,0.3)',
+          }}>＋ Neu</button>
+        }
+      />
+
+      {CATEGORIES.map(cat => {
+        const list = grouped[cat.id];
+        if (!list || list.length === 0) {
+          if (cat.id === 'sonstiges') {
+            return (
+              <div key={cat.id} style={{ marginBottom: 14 }}>
+                <div className="bwza-eyebrow" style={{ marginBottom: 6, paddingLeft: 2 }}>{cat.label}</div>
+                <div style={{
+                  padding: '12px 14px', borderRadius: 14,
+                  background: 'rgba(255,255,255,0.02)', border: '1px dashed var(--bwza-glass-line)',
+                  fontSize: 11.5, color: 'var(--bwza-ink-mute)', textAlign: 'center',
+                }}>noch keine Einträge — über "+ Neu" hinzufügen</div>
+              </div>
+            );
+          }
+          return null;
+        }
+        return (
+          <div key={cat.id} style={{ marginBottom: 16 }}>
+            <div className="bwza-eyebrow" style={{ marginBottom: 6, paddingLeft: 2 }}>{cat.label}</div>
+            <Glass style={{ borderRadius: 16, padding: 4 }}>
+              {list.map((d, i) => (
+                <div key={d.id} style={{
+                  display: 'flex', alignItems: 'center', gap: 11,
+                  padding: '9px 9px',
+                  borderBottom: i < list.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+                  opacity: d.active ? 1 : 0.45,
+                }}>
+                  <span style={{ fontSize: 22 }}>{d.emoji}</span>
+                  <div style={{ flex: 1, minWidth: 0 }} onClick={() => openEdit(d)} role="button">
+                    <div style={{
+                      fontFamily: 'var(--bwza-font-display)', fontSize: 14, fontWeight: 700,
+                      color: 'var(--bwza-ink)',
+                    }}>{d.name}</div>
+                    <div className="bwza-num" style={{
+                      fontFamily: 'var(--bwza-font-display)', fontSize: 11.5, color: 'var(--bwza-ink-mute)', fontWeight: 700,
+                    }}>{fmt(d.price)} €</div>
+                  </div>
+                  <Switch on={d.active} onChange={() => onToggleActive(d.id)} />
+                </div>
+              ))}
+            </Glass>
+          </div>
+        );
+      })}
+
+      <div style={{
+        marginTop: 14, padding: '11px 13px', borderRadius: 12,
+        background: 'rgba(255,255,255,0.02)', border: '1px solid var(--bwza-glass-line)',
+        fontSize: 11, color: 'var(--bwza-ink-mute)', lineHeight: 1.5,
+      }}>
+        Löschen gibt es nicht — nur Deaktivieren. So bleibt die Historie korrekt.
+      </div>
+
+      <Sheet open={!!sheet} onClose={() => setSheet(null)}>
+        <div style={{ marginBottom: 12 }}>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.3,
+          }}>{sheet === 'add' ? 'Neues Getränk' : 'Getränk bearbeiten'}</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <div style={{ flex: '0 0 80px' }}>
+              <GlassInput label="Emoji" value={form.emoji} onChange={e => setForm(f => ({ ...f, emoji: e.target.value }))} placeholder="🍺" />
+            </div>
+            <div style={{ flex: 1 }}>
+              <GlassInput label="Name" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="Bier klein" />
+            </div>
+          </div>
+          <MoneyInput label="Preis" value={form.price} onChange={e => setForm(f => ({ ...f, price: e.target.value }))} placeholder="1,20" />
+          <div>
+            <div className="bwza-eyebrow" style={{ marginBottom: 6 }}>Kategorie</div>
+            <div style={{ display: 'flex', gap: 6 }}>
+              {CATEGORIES.map(c => {
+                const on = form.category === c.id;
+                return (
+                  <button key={c.id} onClick={() => setForm(f => ({ ...f, category: c.id }))} style={{
+                    all: 'unset', cursor: 'pointer', flex: 1, textAlign: 'center',
+                    padding: '9px 0', borderRadius: 11,
+                    background: on ? 'rgba(217,138,74,0.25)' : 'rgba(255,255,255,0.04)',
+                    border: on ? '1px solid rgba(244,181,106,0.5)' : '1px solid var(--bwza-glass-line)',
+                    color: on ? 'var(--bwza-ink)' : 'var(--bwza-ink-dim)',
+                    fontFamily: 'var(--bwza-font-display)', fontSize: 11.5, fontWeight: 700, letterSpacing: 0.3, textTransform: 'uppercase',
+                  }}>{c.label}</button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        <div style={{ marginTop: 14, display: 'flex', gap: 8 }}>
+          <GlassButton full variant="ghost" onClick={() => setSheet(null)}>Abbrechen</GlassButton>
+          <GlassButton full disabled={!ready} onClick={submit}>
+            {sheet === 'add' ? 'Anlegen' : 'Speichern'}
+          </GlassButton>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
+function Switch({ on, onChange }) {
+  return (
+    <button onClick={onChange} style={{
+      all: 'unset', cursor: 'pointer',
+      width: 38, height: 22, borderRadius: 999,
+      background: on ? 'oklch(70% 0.17 145)' : 'rgba(255,255,255,0.08)',
+      position: 'relative', transition: 'background var(--bwza-dur) var(--bwza-ease)',
+      border: '1px solid ' + (on ? 'rgba(120,180,90,0.5)' : 'var(--bwza-glass-line-up)'),
+      flex: '0 0 38px',
+    }}>
+      <span style={{
+        position: 'absolute', top: 2, left: on ? 18 : 2,
+        width: 16, height: 16, borderRadius: 999,
+        background: '#fff', transition: 'left var(--bwza-dur) var(--bwza-ease)',
+        boxShadow: '0 2px 6px rgba(0,0,0,0.4)',
+      }} />
+    </button>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 4. AUFLADUNGS-ANFRAGEN
+// ═══════════════════════════════════════════════════════════════
+
+function AdminRequestsScreen({ state, onApprove, onReject }) {
+  const [tab, setTab] = useStateAd('open');
+  const list = useMemoAd(() => {
+    if (tab === 'open') return state.requests.filter(r => r.status === 'open');
+    return state.requests.filter(r => r.status !== 'open').slice(0, 20);
+  }, [state.requests, tab]);
+
+  const [rejectSheet, setRejectSheet] = useStateAd(null);
+  const [rejectNote, setRejectNote] = useStateAd('');
+
+  const openCount = state.requests.filter(r => r.status === 'open').length;
+  const doneCount = state.requests.filter(r => r.status !== 'open').length;
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader
+        title="Anfragen."
+        subtitle="PayPal-Aufladungen warten auf Bestätigung."
+      />
+
+      <div style={{
+        display: 'flex', padding: 4, borderRadius: 12,
+        background: 'rgba(255,255,255,0.04)', border: '1px solid var(--bwza-glass-line)',
+        marginBottom: 14,
+      }}>
+        {[
+          { id: 'open', label: 'Offen', count: openCount },
+          { id: 'done', label: 'Erledigt', count: doneCount },
+        ].map(t => {
+          const on = tab === t.id;
+          return (
+            <button key={t.id} onClick={() => setTab(t.id)} style={{
+              all: 'unset', cursor: 'pointer', flex: 1, textAlign: 'center',
+              padding: '9px 0', borderRadius: 9,
+              background: on ? 'linear-gradient(180deg, rgba(217,138,74,0.35), rgba(217,138,74,0.1))' : 'transparent',
+              border: on ? '1px solid rgba(244,181,106,0.4)' : '1px solid transparent',
+              fontFamily: 'var(--bwza-font-display)', fontSize: 12, fontWeight: 700,
+              letterSpacing: 0.4, textTransform: 'uppercase',
+              color: on ? 'var(--bwza-ink)' : 'var(--bwza-ink-mute)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+            }}>
+              {t.label}
+              <span style={{
+                fontSize: 10, padding: '1px 6px', borderRadius: 999,
+                background: on ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.06)',
+                color: 'var(--bwza-ink-dim)',
+              }}>{t.count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {list.length === 0 ? (
+        <Glass style={{ borderRadius: 18, padding: 0 }}>
+          <EmptyState title="Nichts offen." sub="Alle Anfragen bearbeitet — Feierabend." />
+        </Glass>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+          {list.map(r => {
+            const m = state.members.find(x => x.id === r.memberId);
+            if (!m) return null;
+            const done = r.status === 'approved' || r.status === 'rejected';
+            return (
+              <Glass key={r.id} style={{ borderRadius: 16, padding: '12px 12px 10px' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 11 }}>
+                  <Avatar member={m} size={36} />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+                      <div style={{ fontFamily: 'var(--bwza-font-display)', fontSize: 13.5, fontWeight: 700, color: 'var(--bwza-ink)' }}>
+                        {m.first}{m.last ? ' ' + m.last : ''}
+                      </div>
+                      <span className="bwza-num" style={{
+                        fontFamily: 'var(--bwza-font-display)', fontSize: 20, fontWeight: 800, letterSpacing: -0.05 + 'em',
+                        color: '#fff',
+                      }}>{fmt(r.amount)} €</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 2 }}>
+                      <span style={{
+                        display: 'inline-flex', alignItems: 'center', gap: 4,
+                        padding: '2px 7px', borderRadius: 999,
+                        background: 'rgba(72,130,200,0.18)', color: '#a8c0e0',
+                        border: '1px solid rgba(72,130,200,0.3)',
+                        fontFamily: 'var(--bwza-font-display)', fontSize: 9.5, fontWeight: 800, letterSpacing: 0.3, textTransform: 'uppercase',
+                      }}>🅿️ PayPal</span>
+                      <span style={{ fontSize: 10, color: 'var(--bwza-ink-mute)', fontFamily: 'var(--bwza-font-display)', fontWeight: 600, letterSpacing: 0.3 }}>· {relTime(r.ts)}</span>
+                    </div>
+                    {r.note && (
+                      <div style={{
+                        marginTop: 7, padding: '7px 9px', borderRadius: 8,
+                        background: 'rgba(0,0,0,0.25)', border: '1px solid var(--bwza-glass-line)',
+                        fontSize: 11.5, color: 'var(--bwza-ink-dim)', fontStyle: 'italic',
+                      }}>„{r.note}"</div>
+                    )}
+                  </div>
+                </div>
+                {!done && (
+                  <div style={{ display: 'flex', gap: 7, marginTop: 11 }}>
+                    <GlassButton full size="sm" variant="ghost" onClick={() => { setRejectNote(''); setRejectSheet(r); }}>Ablehnen</GlassButton>
+                    <GlassButton full size="sm" variant="success" onClick={() => onApprove(r.id)}>Bestätigen</GlassButton>
+                  </div>
+                )}
+                {done && (
+                  <div style={{
+                    marginTop: 9, padding: '6px 9px', borderRadius: 9,
+                    background: r.status === 'approved' ? 'rgba(120,180,90,0.12)' : 'rgba(220,80,60,0.10)',
+                    color: r.status === 'approved' ? '#a8d990' : '#ffb0a0',
+                    fontFamily: 'var(--bwza-font-display)', fontSize: 10.5, fontWeight: 700, letterSpacing: 0.4, textTransform: 'uppercase',
+                    display: 'flex', alignItems: 'center', gap: 6,
+                  }}>
+                    {r.status === 'approved' ? '✓ Bestätigt' : '✕ Abgelehnt'}
+                    {r.rejectionNote && <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 500, fontFamily: 'var(--bwza-font-ui)', color: 'var(--bwza-ink-dim)', marginLeft: 4 }}>· {r.rejectionNote}</span>}
+                  </div>
+                )}
+              </Glass>
+            );
+          })}
+        </div>
+      )}
+
+      <Sheet open={!!rejectSheet} onClose={() => setRejectSheet(null)} tone="rescue">
+        <div style={{ marginBottom: 12 }}>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.3,
+          }}>Anfrage ablehnen</div>
+          <div style={{ marginTop: 4, fontSize: 12, color: 'var(--bwza-ink-dim)' }}>
+            Keine Buchung wird ausgelöst. Optional eine Notiz für das Mitglied.
+          </div>
+        </div>
+        <GlassInput
+          label="Notiz (optional)"
+          value={rejectNote}
+          onChange={e => setRejectNote(e.target.value)}
+          placeholder="z. B. PayPal-Eingang nicht gefunden"
+        />
+        <div style={{ marginTop: 14, display: 'flex', gap: 8 }}>
+          <GlassButton full variant="ghost" onClick={() => setRejectSheet(null)}>Doch nicht</GlassButton>
+          <GlassButton full variant="danger" onClick={() => { onReject(rejectSheet.id, rejectNote.trim()); setRejectSheet(null); }}>
+            Ablehnen
+          </GlassButton>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 5. KASSE
+// ═══════════════════════════════════════════════════════════════
+
+function AdminKasseScreen({ state, onPurchase, onTransfer }) {
+  const bar = useMemoAd(() => computeKasseBar(state), [state]);
+  const pp = useMemoAd(() => computeKassePayPal(state), [state]);
+  const total = bar + pp;
+  const memberSum = useMemoAd(() => computeMemberSum(state), [state]);
+  const deckung = total - memberSum;
+
+  const [sheet, setSheet] = useStateAd(null); // 'purchase' | 'transfer'
+  const [purchaseAmount, setPurchaseAmount] = useStateAd('');
+  const [purchaseAccount, setPurchaseAccount] = useStateAd('bar');
+  const [purchaseNote, setPurchaseNote] = useStateAd('');
+  const [transferAmount, setTransferAmount] = useStateAd('');
+  const [transferFrom, setTransferFrom] = useStateAd('paypal');
+
+  const purchaseNum = Number(String(purchaseAmount).replace(',','.')) || 0;
+  const transferNum = Number(String(transferAmount).replace(',','.')) || 0;
+  const transferAvailable = transferFrom === 'bar' ? bar : pp;
+
+  return (
+    <div style={{ padding: '0 var(--bwza-page-x) 110px' }}>
+      <PageHeader
+        title="Kasse."
+        subtitle="Bar + PayPal · live aus Transaktionen."
+      />
+
+      {/* Hero — Gesamt */}
+      <Glass tone="amber" style={{
+        borderRadius: 24, padding: '20px 22px', position: 'relative', overflow: 'hidden', textAlign: 'center',
+      }}>
+        <ShineEdge radius={24} />
+        <div style={{
+          position: 'absolute', inset: 0, pointerEvents: 'none',
+          background: 'radial-gradient(70% 80% at 50% 100%, rgba(255,180,90,0.35), transparent 70%)',
+        }} />
+        <div className="bwza-eyebrow" style={{ position: 'relative', color: 'rgba(255,255,255,0.85)' }}>
+          Gesamtbestand
+        </div>
+        <div style={{ marginTop: 8, position: 'relative', display: 'flex', justifyContent: 'center' }}>
+          <MoneyBig value={total} size={52} accent />
+        </div>
+      </Glass>
+
+      {/* Bar + PayPal split */}
+      <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+        <Glass style={{ borderRadius: 16, padding: '12px 14px', flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 16 }}>💶</span>
+            <div className="bwza-eyebrow">Bar</div>
+          </div>
+          <div className="bwza-num" style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 22, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.04 + 'em', marginTop: 4,
+          }}>{fmt(bar)} €</div>
+        </Glass>
+        <Glass style={{ borderRadius: 16, padding: '12px 14px', flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 16 }}>🅿️</span>
+            <div className="bwza-eyebrow">PayPal</div>
+          </div>
+          <div className="bwza-num" style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 22, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.04 + 'em', marginTop: 4,
+          }}>{fmt(pp)} €</div>
+        </Glass>
+      </div>
+
+      {/* Deckung — health metric */}
+      <Glass
+        tone={deckung < 0 ? 'rescue' : 'raise'}
+        style={{ borderRadius: 18, padding: '14px 16px', marginTop: 12 }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="bwza-eyebrow" style={{ color: deckung < 0 ? '#ffb0a0' : 'var(--bwza-ink-mute)' }}>
+              Deckung
+            </div>
+            <div className="bwza-num" style={{
+              fontFamily: 'var(--bwza-font-display)', fontSize: 28, fontWeight: 800,
+              letterSpacing: -0.04 + 'em', marginTop: 4,
+              color: deckung < 0 ? 'var(--bwza-rescue-soft)' : deckung > 0 ? 'oklch(78% 0.17 145)' : 'var(--bwza-ink)',
+            }}>
+              {deckung < 0 ? '− ' : deckung > 0 ? '+ ' : ''}{fmt(deckung)} €
+            </div>
+            <div style={{ marginTop: 6, fontSize: 11, color: 'var(--bwza-ink-mute)', lineHeight: 1.5 }}>
+              Gesamtbestand <span className="bwza-num">{fmt(total)} €</span> − Mitglieder-Guthaben <span className="bwza-num">{fmtBal(memberSum)} €</span>
+              <br/>
+              {deckung > 0
+                ? 'Kasse hat Puffer. So muss es sein.'
+                : deckung < 0
+                  ? 'Kasse schuldet mehr als sie hat. Bitte prüfen.'
+                  : 'Kasse läuft auf Null — sauber, aber kein Puffer.'}
+            </div>
+          </div>
+        </div>
+      </Glass>
+
+      {/* Actions */}
+      <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+        <GlassButton full variant="primary" size="md" onClick={() => { setPurchaseAmount(''); setPurchaseNote(''); setPurchaseAccount('bar'); setSheet('purchase'); }}>
+          Einkauf abrechnen
+        </GlassButton>
+        <GlassButton full variant="ghost" size="md" onClick={() => { setTransferAmount(''); setTransferFrom('paypal'); setSheet('transfer'); }}>
+          Umbuchen
+        </GlassButton>
+      </div>
+
+      {/* Kassen-Historie */}
+      <div className="bwza-eyebrow" style={{ marginTop: 18, marginBottom: 8, paddingLeft: 2 }}>
+        Kassen-Historie · {state.kasseTxs.length}
+      </div>
+      <Glass style={{ borderRadius: 18, padding: 4 }}>
+        {state.kasseTxs.slice(0, 30).map((t, i) => (
+          <KasseTxRow key={t.id} tx={t} state={state} last={i === Math.min(29, state.kasseTxs.length - 1)} />
+        ))}
+      </Glass>
+
+      {/* Purchase sheet */}
+      <Sheet open={sheet === 'purchase'} onClose={() => setSheet(null)}>
+        <div style={{ marginBottom: 12 }}>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.3,
+          }}>Einkauf abrechnen</div>
+          <div style={{ marginTop: 4, fontSize: 12, color: 'var(--bwza-ink-mute)' }}>
+            Senkt nur den Kassenbestand. Mitglieder-Guthaben bleiben unberührt.
+          </div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <MoneyInput label="Betrag" value={purchaseAmount} onChange={e => setPurchaseAmount(e.target.value)} placeholder="z. B. 120,00" autoFocus />
+          <div>
+            <div className="bwza-eyebrow" style={{ marginBottom: 6 }}>Bezahlt mit</div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              {[
+                { id: 'bar', label: '💶 Bar' },
+                { id: 'paypal', label: '🅿️ PayPal' },
+              ].map(o => {
+                const on = purchaseAccount === o.id;
+                return (
+                  <button key={o.id} onClick={() => setPurchaseAccount(o.id)} style={{
+                    all: 'unset', cursor: 'pointer', flex: 1, textAlign: 'center',
+                    padding: '11px 0', borderRadius: 11,
+                    background: on ? 'rgba(217,138,74,0.25)' : 'rgba(255,255,255,0.04)',
+                    border: on ? '1px solid rgba(244,181,106,0.5)' : '1px solid var(--bwza-glass-line)',
+                    color: on ? 'var(--bwza-ink)' : 'var(--bwza-ink-dim)',
+                    fontFamily: 'var(--bwza-font-display)', fontSize: 13, fontWeight: 700,
+                  }}>{o.label}</button>
+                );
+              })}
+            </div>
+          </div>
+          <GlassInput label="Notiz" value={purchaseNote} onChange={e => setPurchaseNote(e.target.value)} placeholder="z. B. Getränkemarkt 28.05." hint="Pflichtfeld" />
+        </div>
+        <div style={{ marginTop: 14, display: 'flex', gap: 8 }}>
+          <GlassButton full variant="ghost" onClick={() => setSheet(null)}>Abbrechen</GlassButton>
+          <GlassButton full disabled={purchaseNum <= 0 || !purchaseNote.trim()} onClick={() => { onPurchase(purchaseAccount, purchaseNum, purchaseNote.trim()); setSheet(null); }}>
+            {purchaseNum > 0 ? fmt(purchaseNum) + ' € abrechnen' : 'Abrechnen'}
+          </GlassButton>
+        </div>
+      </Sheet>
+
+      {/* Transfer sheet */}
+      <Sheet open={sheet === 'transfer'} onClose={() => setSheet(null)}>
+        <div style={{ marginBottom: 12 }}>
+          <div style={{
+            fontFamily: 'var(--bwza-font-display)', fontSize: 18, fontWeight: 800,
+            color: 'var(--bwza-ink)', letterSpacing: -0.3,
+          }}>Umbuchen</div>
+          <div style={{ marginTop: 4, fontSize: 12, color: 'var(--bwza-ink-mute)' }}>
+            Bar ↔ PayPal verschieben. Gesamtbestand bleibt gleich.
+          </div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div>
+            <div className="bwza-eyebrow" style={{ marginBottom: 6 }}>Richtung</div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              {[
+                { id: 'paypal', label: 'PayPal → Bar', sub: 'abgehoben, in die Bar gelegt' },
+                { id: 'bar', label: 'Bar → PayPal', sub: 'einbezahlt aufs Konto' },
+              ].map(o => {
+                const on = transferFrom === o.id;
+                return (
+                  <button key={o.id} onClick={() => setTransferFrom(o.id)} style={{
+                    all: 'unset', cursor: 'pointer', flex: 1, textAlign: 'left',
+                    padding: '10px 12px', borderRadius: 12,
+                    background: on ? 'rgba(217,138,74,0.25)' : 'rgba(255,255,255,0.04)',
+                    border: on ? '1px solid rgba(244,181,106,0.5)' : '1px solid var(--bwza-glass-line)',
+                    color: on ? 'var(--bwza-ink)' : 'var(--bwza-ink-dim)',
+                  }}>
+                    <div style={{ fontFamily: 'var(--bwza-font-display)', fontSize: 12.5, fontWeight: 700 }}>{o.label}</div>
+                    <div style={{ fontSize: 10, color: 'var(--bwza-ink-mute)', marginTop: 2 }}>{o.sub}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <MoneyInput
+            label="Betrag"
+            value={transferAmount}
+            onChange={e => setTransferAmount(e.target.value)}
+            placeholder="z. B. 50"
+            hint={`Verfügbar auf ${transferFrom === 'bar' ? 'Bar' : 'PayPal'}: ${fmt(transferAvailable)} €`}
+          />
+        </div>
+        <div style={{ marginTop: 14, display: 'flex', gap: 8 }}>
+          <GlassButton full variant="ghost" onClick={() => setSheet(null)}>Abbrechen</GlassButton>
+          <GlassButton full disabled={transferNum <= 0} onClick={() => { onTransfer(transferFrom, transferNum); setSheet(null); }}>
+            {transferNum > 0 ? fmt(transferNum) + ' € umbuchen' : 'Umbuchen'}
+          </GlassButton>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
+function KasseTxRow({ tx, state, last }) {
+  let glyph = '◦', label = tx.note || tx.type, accent = '';
+  if (tx.type === 'deposit') {
+    glyph = tx.account === 'bar' ? '💶' : '🅿️';
+    label = 'Einzahlung' + (tx.linkedMemberId ? ' · ' + (state.members.find(m => m.id === tx.linkedMemberId)?.first || '') : '');
+  } else if (tx.type === 'purchase') {
+    glyph = '🛒';
+    label = tx.note || 'Einkauf';
+  } else if (tx.type === 'transfer-in') {
+    glyph = '↔';
+    label = tx.note || 'Umbuchung';
+  } else if (tx.type === 'transfer-out') {
+    glyph = '↔';
+    label = tx.note || 'Umbuchung';
+  } else if (tx.type === 'correction') {
+    glyph = '≈';
+    label = tx.note || 'Korrektur';
+  }
+  const date = new Date(tx.ts).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', gap: 10,
+      padding: '10px 10px',
+      borderBottom: last ? 'none' : '1px solid rgba(255,255,255,0.06)',
+    }}>
+      <div style={{
+        width: 32, height: 32, borderRadius: 10, flex: '0 0 32px',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: tx.amount >= 0 ? 'rgba(120,180,90,0.15)' : 'rgba(220,80,60,0.13)',
+        border: tx.amount >= 0 ? '1px solid rgba(120,180,90,0.32)' : '1px solid rgba(220,80,60,0.3)',
+        fontSize: 14,
+      }}>{glyph}</div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--bwza-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</div>
+        <div style={{
+          fontSize: 10, color: 'var(--bwza-ink-mute)',
+          fontFamily: 'var(--bwza-font-display)', letterSpacing: 0.3, fontWeight: 600,
+          display: 'flex', alignItems: 'center', gap: 6,
+        }}>
+          <span style={{
+            padding: '0 5px', borderRadius: 4,
+            background: tx.account === 'bar' ? 'rgba(120,180,90,0.14)' : 'rgba(72,130,200,0.18)',
+            color: tx.account === 'bar' ? '#a8d990' : '#a8c0e0',
+            textTransform: 'uppercase', fontWeight: 800,
+          }}>{tx.account}</span>
+          <span>{date}</span>
+        </div>
+      </div>
+      <Money value={tx.amount} size="sm" forceSign />
+    </div>
+  );
+}
+
+Object.assign(window, {
+  AdminMembersScreen, AdminMemberDetail, AdminInviteScreen,
+  AdminDrinksScreen, AdminRequestsScreen, AdminKasseScreen,
+});
+
+// app.jsx — Bergwacht Getränkekasse v3
+// Root: state, role switcher, navigation, all wiring.
+
+const { useState, useEffect, useMemo, useCallback, useRef } = React;
+
+// ─────────── State persistence ───────────
+const STORAGE_KEY = 'bwza-kasse-v3';
+const loadState = () => {
+  try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch {}
+  return null;
+};
+const saveState = (s) => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {} };
+
+// ─────────── Member nav items ───────────
+const MEMBER_NAV = [
+  { id: 'theke',    label: 'Theke',    icon: NAV_ICONS.theke },
+  { id: 'buchen',   label: 'Buchen',   icon: NAV_ICONS.buchen },
+  { id: 'aufladen', label: 'Aufladen', icon: NAV_ICONS.aufladen },
+  { id: 'verlauf',  label: 'Verlauf',  icon: NAV_ICONS.verlauf },
+];
+
+const adminNav = (openRequestCount) => [
+  { id: 'members',  label: 'Mitglied', icon: NAV_ICONS.members },
+  { id: 'requests', label: 'Anfragen', icon: NAV_ICONS.requests, badge: openRequestCount || null },
+  { id: 'kasse',    label: 'Kasse',    icon: NAV_ICONS.kasse },
+  { id: 'drinks',   label: 'Drinks',   icon: NAV_ICONS.drinks },
+  { id: 'invite',   label: 'Einladen', icon: NAV_ICONS.invite },
+];
+
+function App() {
+  const [tweaks, setTweak] = window.useTweaks(/*EDITMODE-BEGIN*/{
+    "role": "mitglied",
+    "meId": "sascha-m",
+    "tab": "theke",
+    "adminTab": "members"
+  }/*EDITMODE-END*/);
+
+  // Central state
+  const [state, setState] = useState(() => loadState() || makeInitialState());
+  useEffect(() => { saveState(state); }, [state]);
+
+  // Last booking — for storno UI
+  const [lastBookingId, setLastBookingId] = useState(null);
+  const lastBookingTsRef = useRef(0);
+
+  // Selected member in admin
+  const [adminSelectedId, setAdminSelectedId] = useState(null);
+
+  // Flash toast
+  const [flash, setFlash] = useState(null);
+  useEffect(() => {
+    if (!flash) return;
+    const id = setTimeout(() => setFlash(null), 2400);
+    return () => clearTimeout(id);
+  }, [flash]);
+  const showFlash = useCallback((f) => setFlash(f), []);
+
+  // Helpers
+  const me = state.members.find(m => m.id === tweaks.meId) || state.members[0];
+  const balance = useMemo(() => computeMemberBalance(state, me.id), [state, me.id]);
+  const openRequests = useMemo(() => state.requests.filter(r => r.status === 'open').length, [state.requests]);
+
+  // ─────────── Actions ───────────
+  const onBookDrink = (drinkId) => {
+    const drink = state.drinks.find(d => d.id === drinkId);
+    setState(s => {
+      const ns = actBookDrink(s, me.id, drinkId);
+      const newest = ns.memberTxs[0];
+      setLastBookingId(newest.id);
+      lastBookingTsRef.current = newest.ts;
+      return ns;
+    });
+    showFlash({ title: drink.name + ' angeschrieben', sub: 'Wohl bekomm\'s.', glyph: drink.emoji });
+  };
+
+  const onStornoDrink = (txId) => {
+    const tx = state.memberTxs.find(t => t.id === txId);
+    setState(s => actStornoTx(s, txId, 'Rückgängig durch Mitglied'));
+    setLastBookingId(null);
+    showFlash({ title: 'Storniert', sub: 'Buchung zurückgenommen.', glyph: '↺', tone: 'danger' });
+  };
+
+  const onAdminStorno = (txId, note) => {
+    setState(s => actStornoTx(s, txId, note));
+    showFlash({ title: 'Transaktion storniert', sub: note, glyph: '↺', tone: 'danger' });
+  };
+
+  const onPaypalRequest = (amount) => {
+    setState(s => actRequestPayPal(s, me.id, amount));
+    showFlash({ title: 'Anfrage gestellt', sub: fmt(amount) + ' € · wartet auf Bestätigung', glyph: '🅿️' });
+  };
+
+  const onApproveRequest = (requestId) => {
+    const req = state.requests.find(r => r.id === requestId);
+    const m = state.members.find(x => x.id === req.memberId);
+    setState(s => actApproveRequest(s, requestId));
+    showFlash({ title: 'Bestätigt', sub: fmt(req.amount) + ' € bei ' + (m?.first || ''), glyph: '✓', tone: 'success' });
+  };
+
+  const onRejectRequest = (requestId, note) => {
+    setState(s => actRejectRequest(s, requestId, note));
+    showFlash({ title: 'Abgelehnt', sub: note || 'Anfrage abgewiesen', glyph: '✕', tone: 'danger' });
+  };
+
+  const onTopupCash = (memberId, amount, note) => {
+    setState(s => actTopupCash(s, memberId, amount, note));
+    const m = state.members.find(x => x.id === memberId);
+    showFlash({ title: fmt(amount) + ' € eingezahlt', sub: 'bei ' + (m?.first || ''), glyph: '💶', tone: 'success' });
+  };
+
+  const onCorrectMember = (memberId, amount, note) => {
+    setState(s => actCorrectMember(s, memberId, amount, note));
+    showFlash({ title: 'Guthaben korrigiert', sub: fmtSigned(amount) + ' € · ' + note, glyph: '≈' });
+  };
+
+  const onAddMember = (m) => {
+    setState(s => actAddMember(s, m));
+    showFlash({ title: 'Einladung verschickt', sub: m.first + ' ' + m.last, glyph: '✉️', tone: 'success' });
+  };
+
+  const onToggleDrink = (drinkId) => {
+    setState(s => actToggleDrinkActive(s, drinkId));
+  };
+  const onAddDrink = (d) => {
+    setState(s => actAddDrink(s, d));
+    showFlash({ title: 'Neues Getränk', sub: d.name + ' · ' + fmt(d.price) + ' €', glyph: d.emoji });
+  };
+  const onEditDrink = (id, patch) => {
+    setState(s => actEditDrink(s, id, patch));
+    showFlash({ title: 'Getränk aktualisiert', sub: patch.name, glyph: patch.emoji || '✓' });
+  };
+
+  const onPurchase = (account, amount, note) => {
+    setState(s => actKassePurchase(s, account, amount, note));
+    showFlash({ title: 'Einkauf gebucht', sub: fmt(amount) + ' € · ' + (account === 'bar' ? 'Bar' : 'PayPal'), glyph: '🛒' });
+  };
+
+  const onTransfer = (fromAccount, amount) => {
+    setState(s => actKasseTransfer(s, fromAccount, amount));
+    showFlash({
+      title: 'Umgebucht',
+      sub: fmt(amount) + ' € · ' + (fromAccount === 'bar' ? 'Bar → PayPal' : 'PayPal → Bar'),
+      glyph: '↔',
+      tone: 'success',
+    });
+  };
+
+  // ─────────── Navigation ───────────
+  const setTab = (tab) => setTweak('tab', tab);
+  const setAdminTab = (tab) => setTweak('adminTab', tab);
+  const setRole = (role) => {
+    setTweak('role', role);
+    if (role === 'mitglied') setAdminSelectedId(null);
+  };
+  const goBookFromTheke = () => setTab('buchen');
+
+  const memberTab = tweaks.tab;
+  const adminTab = tweaks.adminTab;
+
+  // ─────────── Render ───────────
+  return (
+    <>
+      <IOSDevice width={390} height={844} dark={true}>
+        <BarBackdrop />
+
+        <div style={{ position: 'relative', height: '100%', display: 'flex', flexDirection: 'column', zIndex: 1 }}>
+          <TopBar role={tweaks.role} onChangeRole={setRole} />
+
+          <div className="screen-scroll" style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
+            {tweaks.role === 'mitglied' && (
+              <>
+                {memberTab === 'theke' && (
+                  <ThekeScreen me={me} balance={balance} onBook={goBookFromTheke} />
+                )}
+                {memberTab === 'buchen' && (
+                  <BuchenScreen
+                    me={me} balance={balance} state={state}
+                    lastBookingId={lastBookingId}
+                    onBookDrink={onBookDrink}
+                    onStorno={onStornoDrink}
+                  />
+                )}
+                {memberTab === 'aufladen' && (
+                  <AufladenScreen me={me} balance={balance} onPaypalRequest={onPaypalRequest} />
+                )}
+                {memberTab === 'verlauf' && (
+                  <VerlaufScreen me={me} state={state} />
+                )}
+              </>
+            )}
+            {tweaks.role === 'verwalter' && (
+              <>
+                {adminTab === 'members' && !adminSelectedId && (
+                  <AdminMembersScreen state={state} onSelectMember={setAdminSelectedId} />
+                )}
+                {adminTab === 'members' && adminSelectedId && (
+                  <AdminMemberDetail
+                    state={state} memberId={adminSelectedId}
+                    onBack={() => setAdminSelectedId(null)}
+                    onTopupCash={onTopupCash}
+                    onCorrect={onCorrectMember}
+                    onStorno={onAdminStorno}
+                  />
+                )}
+                {adminTab === 'requests' && (
+                  <AdminRequestsScreen state={state} onApprove={onApproveRequest} onReject={onRejectRequest} />
+                )}
+                {adminTab === 'drinks' && (
+                  <AdminDrinksScreen
+                    state={state} onToggleActive={onToggleDrink}
+                    onAdd={onAddDrink} onEdit={onEditDrink}
+                  />
+                )}
+                {adminTab === 'invite' && (
+                  <AdminInviteScreen onInvite={onAddMember} />
+                )}
+                {adminTab === 'kasse' && (
+                  <AdminKasseScreen state={state} onPurchase={onPurchase} onTransfer={onTransfer} />
+                )}
+              </>
+            )}
+          </div>
+
+          {tweaks.role === 'mitglied' && (
+            <BottomNav active={memberTab} onChange={setTab} items={MEMBER_NAV} />
+          )}
+          {tweaks.role === 'verwalter' && !adminSelectedId && (
+            <BottomNav active={adminTab} onChange={setAdminTab} items={adminNav(openRequests)} />
+          )}
+        </div>
+
+        <Flash flash={flash} />
+      </IOSDevice>
+
+      {window.TweaksPanel && (
+        <window.TweaksPanel title="Tweaks">
+          <window.TweakSection label="Demo-Konto (Mitglied-Ansicht)" />
+          <window.TweakSelect
+            label="Ich bin"
+            value={tweaks.meId}
+            options={state.members.map(m => ({
+              value: m.id,
+              label: m.first + (m.last ? ' ' + m.last : '') + ' · ' + fmtBal(computeMemberBalance(state, m.id)) + ' €',
+            }))}
+            onChange={(v) => setTweak('meId', v)}
+          />
+          <window.TweakSection label="Rolle" />
+          <window.TweakRadio
+            label="Perspektive"
+            value={tweaks.role}
+            options={['mitglied', 'verwalter']}
+            onChange={(v) => setRole(v)}
+          />
+          <window.TweakSection label="Demo" />
+          <window.TweakButton
+            label="Demo-Daten zurücksetzen"
+            onClick={() => {
+              if (confirm('Alle Transaktionen, Mitglieder und Drinks auf den Anfang zurücksetzen?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                setState(makeInitialState());
+                setAdminSelectedId(null);
+                setLastBookingId(null);
+                showFlash({ title: 'Demo zurückgesetzt', sub: 'Seed-Daten neu geladen.', glyph: '↻' });
+              }
+            }}
+          />
+        </window.TweaksPanel>
+      )}
+
+      <style>{`
+        @keyframes flashIn {
+          from { opacity: 0; transform: translateY(-8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadein {
+          from { opacity: 0; } to { opacity: 1; }
+        }
+      `}</style>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+</body>
+</html>
